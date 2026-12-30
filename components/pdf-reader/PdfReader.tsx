@@ -108,6 +108,11 @@ const renderPage: RenderPage = (props: RenderPageProps) => (
   </>
 );
 
+// Mitigate CVE-2024-4367 (GHSA-wgrm-67xf-hhpq) in pdfjs-dist v3 by disabling font eval
+const transformGetDocumentParams: NonNullable<
+  React.ComponentProps<typeof Viewer>["transformGetDocumentParams"]
+> = (options) => Object.assign({}, options, { isEvalSupported: false });
+
 function parsePositivePage(value: string | null) {
   const page = Number(value);
   return Number.isInteger(page) && page > 0 ? page : null;
@@ -923,6 +928,7 @@ export default function PdfReader({
               scrollMode={ScrollMode.Vertical}
               renderPage={renderPage}
               renderError={renderError}
+              transformGetDocumentParams={transformGetDocumentParams}
               onPageChange={handlePageChange}
               onDocumentLoad={handleDocumentLoad}
             />
