@@ -1,17 +1,19 @@
 # INK E-Library Student Frontend
 
-> Last updated: August 2, 2026
+> Last updated: December 31, 2026
 
-This is the public student-facing web app for INK E-Library. It is a Next.js App Router application that lets students browse books and authors, consume PDF/video/audio materials, download authenticated files, manage their profile and library, save reading progress/bookmarks/notes, submit reviews and feedback, and receive push notifications.
+This is the public student-facing web app for INK E-Library. It is a Next.js App Router application (localized in English and Khmer via `next-intl`) that lets students browse books and authors, consume PDF/video/audio materials, download authenticated files, complete guided onboarding with reading preferences, manage their profile and library, save reading progress/bookmarks/notes (with AI note summaries), submit reviews and feedback, and receive push notifications.
 
 ## Stack
 
 | Area | Technology |
 |---|---|
-| Framework | Next.js 16, React 19, TypeScript |
+| Framework | Next.js 16.5, React 19.2, TypeScript |
 | Styling | Tailwind CSS 4, shadcn/Radix UI primitives |
+| Localization | `next-intl` (`messages/en.json`, `messages/km.json`) |
+| Onboarding | `@onboardjs/core`, `@onboardjs/react`, `driver.js` |
 | State | Redux Toolkit, RTK Query |
-| PDF reader | `@react-pdf-viewer`, `pdfjs-dist` |
+| PDF reader | `@react-pdf-viewer`, `pdfjs-dist` (`isEvalSupported: false` mitigation) |
 | Book sharing | `react-qr-code`, social share URLs, clipboard copy |
 | Realtime | `socket.io-client` |
 | UX | Framer Motion, Sonner, next-themes |
@@ -82,11 +84,14 @@ The browser talks to same-origin Next.js routes under `/api`. Those routes forwa
 |---|---|
 | `/api/auth/*` | `/api/auth/*` |
 | `/api/books` and `/api/books/[id]/*` | `/api/books/*` |
+| `/api/books/recommendations` | `/api/books/recommendations` |
 | `/api/books/[id]/reading-progress` | `/api/books/:id/reading-progress` |
 | `/api/books/[id]/bookmarks/*` | `/api/books/:id/bookmarks/*` |
-| `/api/books/[id]/notes/*` | `/api/books/:id/notes/*` |
+| `/api/books/[id]/notes/*` (incl. `/summary`) | `/api/books/:id/notes/*` |
 | `/api/library/reading-progress` | `/api/library/reading-progress` |
+| `/api/user/preferences` | `/api/user/preferences` |
 | `/api/categories` | `/api/categories` |
+| `/api/departments` | `/api/departments` |
 | `/api/stats` | `/api/stats/public` |
 | `/api/reviews/*` | `/api/reviews/*` and `/api/books/:id/reviews` |
 | `/api/feedback/*` | `/api/feedback/*` |
@@ -101,14 +106,15 @@ The browser talks to same-origin Next.js routes under `/api`. Those routes forwa
 - `reviewApi.ts` handles book reviews, public reviews, and the current user's reviews.
 - `feedbackApi.ts` handles public feedback submission and public testimonials.
 - `pushApi.ts` handles VAPID key lookup, subscribe, and unsubscribe.
-- `readingApi.ts` synchronizes reading progress, page bookmarks, reading notes, and the Reading/Completed library with PostgreSQL.
+- `readingApi.ts` synchronizes reading progress, page bookmarks, reading notes, AI note summaries, and the Reading/Completed library with PostgreSQL.
+- `preferenceApi.ts` manages student onboarding state, reading preferences, and personalized book recommendations (`/api/user/preferences`, `/api/books/recommendations`).
 - `librarySlice.ts` keeps per-user local favorites, recent history, reading time, and a resilience fallback for page progress.
 - `SocketProvider.tsx` connects to the backend Socket.IO server for realtime events.
 
 ## Media And SEO
 
 - Book covers, PDFs, videos, audio files, and avatars are served through backend R2 helpers and signed URL endpoints.
-- The reader page uses dynamic PDF imports to avoid SSR issues with browser-only PDF.js APIs and debounces progress writes to the backend.
+- The reader page uses dynamic PDF imports to avoid SSR issues with browser-only PDF.js APIs, disables PDF.js font `eval` (`isEvalSupported: false`), and debounces progress writes to the backend.
 - The book detail share modal renders a local SVG QR code with `react-qr-code` for the stable `/books/[id]` URL, plus Twitter, Facebook, Telegram, and copy-link actions.
 - Completed books expose citation generation in APA, MLA, Chicago, and IEEE formats.
 - `app/sitemap.xml/route.ts`, `app/robots.txt/route.ts`, `app/og/route.tsx`, `BookSchema`, and `lib/seo.ts` cover sitemap, robots, Open Graph, and structured data.
