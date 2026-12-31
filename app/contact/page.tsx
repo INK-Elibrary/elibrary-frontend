@@ -370,7 +370,7 @@ export default function ContactPage() {
                           </label>
                           <Input
                             type="email"
-                            placeholder="student@norton.edu.kh"
+                            placeholder="student@ink.edu.kh"
                             value={form.email}
                             onChange={(e) => setForm({ ...form, email: e.target.value })}
                             className="bg-[#F8FAFC] dark:bg-gray-800/60 border-[#E2E8F0] dark:border-gray-700 focus:border-[#20659C] dark:focus:border-[#55B9EA] transition-colors"

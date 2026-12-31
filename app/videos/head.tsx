@@ -1,7 +1,7 @@
 import { getCanonicalUrl, getPageTitle, SITE_DESCRIPTION, SITE_IMAGE } from "@/lib/seo";
 
-const title = getPageTitle("Video Lessons — Norton University E-Library");
-const description = "Watch academic videos, lectures, and course media from Norton University's digital library.";
+const title = getPageTitle("Video Lessons — INK E-Library");
+const description = "Watch academic videos, lectures, and course media from Khmer New Generation Institute's digital library.";
 const url = getCanonicalUrl("/videos");
 
 export default function Head() {

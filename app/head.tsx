@@ -11,7 +11,7 @@ const structuredData = {
   name: SITE_NAME,
   url: SITE_URL,
   description: SITE_DESCRIPTION,
-  logo: `${SITE_URL}/logo.webp`,
+  logo: `${SITE_URL}/ink-logo.png`,
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -30,7 +30,7 @@ export default function Head() {
       <meta name="referrer" content="strict-origin-when-cross-origin" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="preload" href="/logo.webp" as="image" />
+      <link rel="preload" href="/ink-logo.png" as="image" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

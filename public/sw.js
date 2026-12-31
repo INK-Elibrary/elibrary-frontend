@@ -2,7 +2,7 @@
 // Receives push events from the backend and displays browser notifications.
 
 self.addEventListener("push", (event) => {
-  let data = { title: "E-Library Norton", body: "You have a new notification." };
+  let data = { title: "INK E-Library", body: "You have a new notification." };
 
   try {
     if (event.data) {
@@ -17,15 +17,17 @@ self.addEventListener("push", (event) => {
 
   const options = {
     body: data.body || "You have a new notification.",
-    icon: "/logo.webp",
-    badge: "/logo.webp",
+    icon: "/ink-logo.png",
+    badge: "/ink-logo.png",
     data: { url: data.url || "/" },
     vibrate: [200, 100, 200],
     tag: "elibrary-notification",
     renotify: true,
   };
 
-  event.waitUntil(self.registration.showNotification(data.title || "E-Library Norton", options));
+  event.waitUntil(
+    self.registration.showNotification(data.title || "INK E-Library", options),
+  );
 });
 
 // When the user clicks the notification, open the URL
@@ -35,20 +37,24 @@ self.addEventListener("notificationclick", (event) => {
 
   event.waitUntil(
     // eslint-disable-next-line no-undef
-    clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
-      // Focus an existing tab if one is on the same origin
-      for (const client of clientList) {
-        if (client.url.includes(self.location.origin) && "focus" in client) {
-          client.navigate(url);
-          return client.focus();
+    clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then((clientList) => {
+        // Focus an existing tab if one is on the same origin
+        for (const client of clientList) {
+          if (client.url.includes(self.location.origin) && "focus" in client) {
+            client.navigate(url);
+            return client.focus();
+          }
         }
-      }
-      // Otherwise open a new window
-      return clients.openWindow(url);
-    })
+        // Otherwise open a new window
+        return clients.openWindow(url);
+      }),
   );
 });
 
 // Activate immediately — skip waiting
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (event) =>
+  event.waitUntil(self.clients.claim()),
+);

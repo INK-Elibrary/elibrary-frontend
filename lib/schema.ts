@@ -114,7 +114,7 @@ export function generateOrganizationSchema() {
     "@type": "EducationalOrganization",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.webp`,
+    logo: `${SITE_URL}/ink-logo.png`,
     contactPoint: [
       {
         "@type": "ContactPoint",

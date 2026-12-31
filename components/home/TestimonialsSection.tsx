@@ -29,16 +29,16 @@ interface Testimonial {
 
 // ── Fallback data 
 const fallbackTestimonials: Testimonial[] = [
-  { id: 1,  name: "Sophy Chann",    role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "E-Library Norton has completely transformed how I study. I can access all my required textbooks without buying them." },
-  { id: 2,  name: "Ratanak Pich",   role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "The variety of books is incredible. Every time I search for a topic related to my course, I find multiple helpful resources." },
-  { id: 3,  name: "Sreymom Heng",   role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "As a medical student I need accurate, up-to-date textbooks. E-Library Norton has them all. The 24/7 access is a lifesaver." },
-  { id: 4,  name: "Visal Keo",      role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "Having instant access to legal textbooks and case studies made my research so much easier." },
-  { id: 5,  name: "Dara Meas",      role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "The PDF reader is smooth and I can bookmark pages. It feels like a real library but available on my phone at 2 AM." },
-  { id: 6,  name: "Bopha Tep",      role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "Finding reference materials for my thesis was so easy. The categorization by department is brilliant." },
-  { id: 7,  name: "Chenda Ly",      role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "I love how fast the search is. I can find any book within seconds and read it right in the browser." },
-  { id: 8,  name: "Pisey Noun",     role: "Student", avatar: null, rating: 4, bookTitle: "E-Library Norton", message: "Best digital library I have ever used. The interface is clean and very easy to navigate for students." },
-  { id: 9,  name: "Kosal Morn",     role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "Good documents and sharing resources available for all students. Highly recommended platform." },
-  { id: 10, name: "Elibrary Norton",role: "Student", avatar: null, rating: 5, bookTitle: "E-Library Norton", message: "We are committed to providing quality library services. Please tell us how we can improve." },
+  { id: 1,  name: "Sophy Chann",    role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "INK E-Library has completely transformed how I study. I can access all my required textbooks without buying them." },
+  { id: 2,  name: "Ratanak Pich",   role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "The variety of books is incredible. Every time I search for a topic related to my course, I find multiple helpful resources." },
+  { id: 3,  name: "Sreymom Heng",   role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "As a medical student I need accurate, up-to-date textbooks. INK E-Library has them all. The 24/7 access is a lifesaver." },
+  { id: 4,  name: "Visal Keo",      role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "Having instant access to legal textbooks and case studies made my research so much easier." },
+  { id: 5,  name: "Dara Meas",      role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "The PDF reader is smooth and I can bookmark pages. It feels like a real library but available on my phone at 2 AM." },
+  { id: 6,  name: "Bopha Tep",      role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "Finding reference materials for my thesis was so easy. The categorization by department is brilliant." },
+  { id: 7,  name: "Chenda Ly",      role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "I love how fast the search is. I can find any book within seconds and read it right in the browser." },
+  { id: 8,  name: "Pisey Noun",     role: "Student", avatar: null, rating: 4, bookTitle: "INK E-Library", message: "Best digital library I have ever used. The interface is clean and very easy to navigate for students." },
+  { id: 9,  name: "Kosal Morn",     role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "Good documents and sharing resources available for all students. Highly recommended platform." },
+  { id: 10, name: "INK E-Library",role: "Student", avatar: null, rating: 5, bookTitle: "INK E-Library", message: "We are committed to providing quality library services. Please tell us how we can improve." },
 ];
 
 function mapReview(r: PublicReview): Testimonial {
@@ -54,7 +54,7 @@ function mapReview(r: PublicReview): Testimonial {
     avatar: u?.avatar ?? null,
     message: r.comment,
     rating: r.rating,
-    bookTitle: r.Book?.title ?? "E-Library Norton",
+    bookTitle: r.Book?.title ?? "INK E-Library",
   };
 }
 
@@ -114,7 +114,7 @@ function ReviewCard({
       </blockquote>
 
       {/* Book title */}
-      {testimonial.bookTitle !== "E-Library Norton" && (
+      {testimonial.bookTitle !== "INK E-Library" && (
         <p className="text-[11px] text-[#20659C] dark:text-[#55B9EA] truncate font-medium flex items-center gap-1">
           <span>📖</span> {testimonial.bookTitle}
         </p>

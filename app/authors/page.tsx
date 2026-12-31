@@ -9,7 +9,7 @@ import { getAuthors } from "@/lib/server/authors";
 
 export const metadata: Metadata = {
   title: "Authors",
-  description: "Browse authors and their books in Norton University E-Library.",
+  description: "Browse authors and their books in INK E-Library.",
 };
 
 const PAGE_SIZE = 12;

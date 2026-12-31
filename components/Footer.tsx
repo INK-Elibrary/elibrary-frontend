@@ -34,15 +34,15 @@ export default function Footer() {
           <Link href="/" className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg overflow-hidden shadow-md">
               <Image
-                src="/logo.webp"
-                alt="E-Library Norton"
+                src="/ink-logo.png"
+                alt="INK E-Library"
                 width={40}
                 height={40}
                 className="h-full w-full object-contain"
               />
             </div>
             <span className="text-xl font-bold">
-              E-Library<span className="text-[#DF900A]"> Norton</span>
+              E-Library<span className="text-[#DF900A]"> INK</span>
             </span>
           </Link>
           <p className="text-sm text-[#5E5E5E] dark:text-gray-400 leading-relaxed">
@@ -154,11 +154,11 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-3 text-sm text-[#5E5E5E] dark:text-gray-400">
               <Phone className="w-4 h-4 text-[#20659C] flex-shrink-0" />
-              <span>+855 70 231 331</span>
+              <span>+855 77 951 867</span>
             </li>
             <li className="flex items-center gap-3 text-sm text-[#5E5E5E] dark:text-gray-400">
               <Mail className="w-4 h-4 text-[#20659C] flex-shrink-0" />
-              <span>elibrarynorton@gmail.com
+              <span>soutphakdey@gmail.com
               </span>
             </li>
           </ul>
@@ -169,7 +169,7 @@ export default function Footer() {
       <div className="border-t border-[#E2E8F0] dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-sm text-[#9CA3AF] dark:text-gray-500">
-            © {new Date().getFullYear()} E-Library Norton. {t("rights")}
+            © {new Date().getFullYear()} INK E-Library. {t("rights")}
           </p>
           <div className="flex gap-4">
             {[t("privacy"), t("terms")].map((item) => (

@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# SEO Validation Script for Norton University E-Library Frontend
+# SEO Validation Script for INK E-Library Frontend
 # Usage: bash scripts/validate-seo.sh
 
 set -e
 
-echo "🔍 SEO Validation Script for Norton University E-Library"
+echo "🔍 SEO Validation Script for INK E-Library"
 echo "======================================================="
 echo ""
 

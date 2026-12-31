@@ -40,7 +40,7 @@ function getInitials(firstName?: string, lastName?: string, username?: string) {
   if (firstName && lastName) return (firstName[0] + lastName[0]).toUpperCase();
   if (firstName) return firstName.slice(0, 2).toUpperCase();
   if (username) return username.slice(0, 2).toUpperCase();
-  return "NU";
+  return "INK";
 }
 
 // ── User Avatar + Dropdown 
@@ -210,8 +210,8 @@ export default function Navbar() {
         <Link href="/" onClick={() => setOpen(false)} className="group flex items-center gap-2 font-sans">
           <div className="h-9 w-9 overflow-hidden rounded-lg">
             <Image
-              src="/logo.webp"
-              alt="E-Library Norton"
+              src="/ink-logo.png"
+              alt="INK E-Library"
               width={40}
               height={40}
               priority
@@ -219,7 +219,7 @@ export default function Navbar() {
             />
           </div>
           <span className="text-lg font-bold tracking-tight text-[#20659C] transition-colors group-hover:text-[#55B9EA] sm:text-xl">
-            E-Library<span className="text-[#DF900A]"> Norton</span>
+            E-Library<span className="text-[#DF900A]"> INK</span>
           </span>
         </Link>
 

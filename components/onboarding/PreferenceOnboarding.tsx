@@ -51,11 +51,11 @@ import { Progress } from "@/components/ui/progress";
 const FLOW_VERSION = "1.0.0";
 
 function preferenceFlowStorageKey(userId: number) {
-  return `norton-elibrary:preference-flow:${userId}:v1`;
+  return `ink-elibrary:preference-flow:${userId}:v1`;
 }
 
 function preferenceSkipStorageKey(userId: number) {
-  return `norton-elibrary:preferences:skipped-session:${userId}`;
+  return `ink-elibrary:preferences:skipped-session:${userId}`;
 }
 
 const READING_PURPOSES: Array<{
@@ -717,7 +717,7 @@ export function PreferenceOnboarding() {
       initialStepId={editing ? "department" : "welcome"}
       initialContext={initialContext}
       flowId="reading-preferences"
-      flowName="Norton E-Library Reading Preferences"
+      flowName="INK E-Library Reading Preferences"
       flowVersion={FLOW_VERSION}
       userId={String(user.id)}
       localStoragePersistence={

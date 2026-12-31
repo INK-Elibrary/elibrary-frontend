@@ -3,7 +3,7 @@ import { getPageTitle, SITE_IMAGE, SITE_NAME } from "@/lib/seo";
 export default function Head() {
   const title = getPageTitle("Book details");
   const description =
-    "Find book details, summary, ratings, and digital access information in Norton University's E-Library.";
+    "Find book details, summary, ratings, and digital access information in Khmer New Generation Institute's E-Library.";
 
   return (
     <>

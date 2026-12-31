@@ -202,7 +202,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="relative min-h-screen flex overflow-hidden">
       {/* Full-page background */}
-      <img src="/nu-building.jpg" alt="Norton University" className="absolute inset-0 w-full h-full object-cover" />
+      <img src="/nu-building.jpg" alt="Khmer New Generation Institute" className="absolute inset-0 w-full h-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#0d3a61]/85 via-[#1a5287]/75 to-[#20659C]/65" />
 
       {/* ── Left decorative panel ── */}
@@ -211,10 +211,10 @@ export default function ForgotPasswordPage() {
         <div className="relative z-10 text-center text-white max-w-sm">
           <div className="flex items-center justify-center gap-3 mb-10">
             <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
-                         <img src="/logo.webp" alt="E-Library Norton" width={40} height={40} className="w-full h-full object-contain" />
+                         <img src="/ink-logo.png" alt="INK E-Library" width={40} height={40} className="w-full h-full object-contain" />
             </div>
             <span className="text-2xl font-extrabold">
-              E-Library<span className="text-[#DF900A]"> Norton</span>
+              E-Library<span className="text-[#DF900A]"> INK</span>
             </span>
           </div>
 
@@ -260,10 +260,10 @@ export default function ForgotPasswordPage() {
           {/* Mobile logo */}
           <div className="flex lg:hidden items-center justify-center gap-2 mb-8">
             <div className="w-9 h-9 rounded-lg bg-[#20659C] flex items-center justify-center">
-                         <img src="/logo.webp" alt="E-Library Norton" width={40} height={40} className="w-full h-full object-contain" />
+                         <img src="/ink-logo.png" alt="INK E-Library" width={40} height={40} className="w-full h-full object-contain" />
             </div>
             <span className="text-xl font-bold text-[#20659C]">
-              E-Library<span className="text-[#DF900A]"> Norton</span>
+              E-Library<span className="text-[#DF900A]"> INK</span>
             </span>
           </div>
 

@@ -1,7 +1,7 @@
 import { getCanonicalUrl, getPageTitle, SITE_IMAGE } from "@/lib/seo";
 
-const title = getPageTitle("Reset Password — Norton University E-Library");
-const description = "Reset your Norton University E-Library account password.";
+const title = getPageTitle("Reset Password — INK E-Library");
+const description = "Reset your INK E-Library account password.";
 const url = getCanonicalUrl("/auth/reset-password");
 
 export default function Head() {

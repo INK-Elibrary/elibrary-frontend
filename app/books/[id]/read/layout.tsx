@@ -1,7 +1,7 @@
 import { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  title: "Reading Mode | Norton University E-Library",
+  title: "Reading Mode | INK E-Library",
   description: "Immersive reading view.",
 };
 

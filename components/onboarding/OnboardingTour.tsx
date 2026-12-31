@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useGetReadingPreferencesQuery } from "@/store/api/preferenceApi";
 
-const STORAGE_PREFIX = "norton-elibrary:onboarding";
+const STORAGE_PREFIX = "ink-elibrary:onboarding";
 const HINT_STORAGE_KEY = `${STORAGE_PREFIX}:dismissed-hints:v1`;
 
 interface TourDefinition {
@@ -158,7 +158,7 @@ function getTour(pathname: string): TourDefinition | null {
           popover: {
             title: "Start or continue reading",
             description:
-              "Open the PDF reader. After you sign in, Norton E-Library returns you to this same book and restores your last page.",
+              "Open the PDF reader. After you sign in, INK E-Library returns you to this same book and restores your last page.",
             side: "right",
             align: "center",
           },
@@ -187,7 +187,7 @@ const READER_HINTS: DriverHint[] = [
   {
     id: "bookmark-page",
     element: '[data-tour="reader-bookmark-page"]',
-    beacon: { side: "top", align: "end", className: "norton-driver-hint" },
+    beacon: { side: "top", align: "end", className: "ink-driver-hint" },
     popover: {
       title: "Save this page",
       description: "Add a bookmark without leaving the PDF reader.",
@@ -198,7 +198,7 @@ const READER_HINTS: DriverHint[] = [
   {
     id: "reading-notes",
     element: '[data-tour="reader-notes"]',
-    beacon: { side: "top", align: "end", className: "norton-driver-hint" },
+    beacon: { side: "top", align: "end", className: "ink-driver-hint" },
     popover: {
       title: "Notes and highlights",
       description:
@@ -244,7 +244,7 @@ export function OnboardingTour() {
       stageRadius: 14,
       overlayColor: "#07111f",
       overlayOpacity: 0.66,
-      popoverClass: "norton-driver-popover",
+      popoverClass: "ink-driver-popover",
       showProgress: true,
       progressText: "{{current}} of {{total}}",
       nextBtnText: "Next",
@@ -280,7 +280,7 @@ export function OnboardingTour() {
     const timer = window.setTimeout(() => {
       const instance = hints({
         hints: availableHints,
-        popoverClass: "norton-driver-popover",
+        popoverClass: "ink-driver-popover",
         buttonText: "Got it",
         onDismiss: (_element, hint) => {
           if (!hint.id) return;

@@ -1,8 +1,8 @@
-# Norton E-Library Student Frontend
+# INK E-Library Student Frontend
 
 > Last updated: August 2, 2026
 
-This is the public student-facing web app for Norton E-Library. It is a Next.js App Router application that lets students browse books and authors, consume PDF/video/audio materials, download authenticated files, manage their profile and library, save reading progress/bookmarks/notes, submit reviews and feedback, and receive push notifications.
+This is the public student-facing web app for INK E-Library. It is a Next.js App Router application that lets students browse books and authors, consume PDF/video/audio materials, download authenticated files, manage their profile and library, save reading progress/bookmarks/notes, submit reviews and feedback, and receive push notifications.
 
 ## Stack
 

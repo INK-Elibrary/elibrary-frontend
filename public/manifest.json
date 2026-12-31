@@ -1,7 +1,7 @@
 {
-  "name": "Norton University E-Library",
+  "name": "INK E-Library",
   "short_name": "E-Library",
-  "description": "Access thousands of academic books, audio lessons, videos, and learning resources from Norton University's digital library.",
+  "description": "Access thousands of academic books, audio lessons, videos, and learning resources from Khmer New Generation Institute's digital library.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,13 +10,13 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/logo.webp",
+      "src": "/ink-logo.png",
       "sizes": "192x192",
       "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "/logo.webp",
+      "src": "/ink-logo.png",
       "sizes": "512x512",
       "type": "image/webp",
       "purpose": "maskable"
@@ -25,7 +25,7 @@
   "categories": ["education", "books", "productivity"],
   "screenshots": [
     {
-      "src": "/logo.webp",
+      "src": "/ink-logo.png",
       "sizes": "540x720",
       "type": "image/webp"
     }
@@ -38,7 +38,7 @@
       "url": "/books",
       "icons": [
         {
-          "src": "/logo.webp",
+          "src": "/ink-logo.png",
           "sizes": "192x192"
         }
       ]
@@ -50,7 +50,7 @@
       "url": "/library",
       "icons": [
         {
-          "src": "/logo.webp",
+          "src": "/ink-logo.png",
           "sizes": "192x192"
         }
       ]

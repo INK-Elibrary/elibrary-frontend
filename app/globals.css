@@ -318,8 +318,8 @@ html {
     mix-blend-mode: normal;
 }
 
-/* Driver.js onboarding — Norton E-Library theme */
-.driver-popover.norton-driver-popover {
+/* Driver.js onboarding — INK E-Library theme */
+.driver-popover.ink-driver-popover {
   max-width: min(22rem, calc(100vw - 2rem));
   border: 1px solid rgb(32 101 156 / 18%);
   border-radius: 1rem;
@@ -329,60 +329,60 @@ html {
   font-family: var(--font-google-sans), var(--font-noto-sans-khmer), Arial, sans-serif;
 }
 
-.driver-popover.norton-driver-popover .driver-popover-title {
+.driver-popover.ink-driver-popover .driver-popover-title {
   color: #123f64;
   font-size: 1rem;
   font-weight: 750;
 }
 
-.driver-popover.norton-driver-popover .driver-popover-description,
-.driver-popover.norton-driver-popover .driver-popover-progress-text {
+.driver-popover.ink-driver-popover .driver-popover-description,
+.driver-popover.ink-driver-popover .driver-popover-progress-text {
   color: #5e5e5e;
 }
 
-.driver-popover.norton-driver-popover .driver-popover-next-btn,
-.driver-popover.norton-driver-popover .driver-popover-done-btn {
+.driver-popover.ink-driver-popover .driver-popover-next-btn,
+.driver-popover.ink-driver-popover .driver-popover-done-btn {
   border-color: #20659c;
   background: #20659c;
   color: #ffffff;
   text-shadow: none;
 }
 
-.driver-popover.norton-driver-popover .driver-popover-prev-btn {
+.driver-popover.ink-driver-popover .driver-popover-prev-btn {
   border-color: #d6e2ec;
   background: #ffffff;
   color: #20659c;
   text-shadow: none;
 }
 
-.driver-popover.norton-driver-popover button:focus-visible {
+.driver-popover.ink-driver-popover button:focus-visible {
   outline: 2px solid #55b9ea;
   outline-offset: 2px;
 }
 
-.dark .driver-popover.norton-driver-popover {
+.dark .driver-popover.ink-driver-popover {
   border-color: rgb(85 185 234 / 30%);
   background: #1e293b;
   color: #f1f5f9;
   box-shadow: 0 24px 72px rgb(0 0 0 / 52%);
 }
 
-.dark .driver-popover.norton-driver-popover .driver-popover-title {
+.dark .driver-popover.ink-driver-popover .driver-popover-title {
   color: #7dd3fc;
 }
 
-.dark .driver-popover.norton-driver-popover .driver-popover-description,
-.dark .driver-popover.norton-driver-popover .driver-popover-progress-text {
+.dark .driver-popover.ink-driver-popover .driver-popover-description,
+.dark .driver-popover.ink-driver-popover .driver-popover-progress-text {
   color: #cbd5e1;
 }
 
-.dark .driver-popover.norton-driver-popover .driver-popover-prev-btn {
+.dark .driver-popover.ink-driver-popover .driver-popover-prev-btn {
   border-color: #475569;
   background: #334155;
   color: #e0f2fe;
 }
 
-.norton-driver-hint {
+.ink-driver-hint {
   --driver-hint-size: 18px;
   --driver-hint-color: #df900a;
 }

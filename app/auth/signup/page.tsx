@@ -121,7 +121,7 @@ function SignUpPageContent() {
       {/* Full-page background */}
       <Image
         src="/nu-building.jpg"
-        alt="Norton University"
+        alt="Khmer New Generation Institute"
         fill
         priority
         sizes="100vw"
@@ -136,20 +136,20 @@ function SignUpPageContent() {
           <div className="flex items-center justify-center gap-3 mb-10">
             <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
               <Image
-                src="/logo.webp"
-                alt="E-Library Norton"
+                src="/ink-logo.png"
+                alt="INK E-Library"
                 width={48}
                 height={48}
                 className="h-full w-full object-contain"
               />
             </div>
             <span className="text-2xl font-extrabold">
-              E-Library<span className="text-[#DF900A]"> Norton</span>
+              E-Library<span className="text-[#DF900A]"> INK</span>
             </span>
           </div>
 
           <h2 className="text-4xl font-extrabold leading-tight mb-4">
-            Join the Norton University Library
+            Join the Khmer New Generation Institute Library
           </h2>
           <p className="text-white/70 leading-relaxed mb-10">
             Create your free student account and get instant access to thousands
@@ -198,15 +198,15 @@ function SignUpPageContent() {
           <div className="flex lg:hidden items-center justify-center gap-2 mb-8">
             <div className="w-9 h-9 rounded-lg bg-[#20659C] flex items-center justify-center">
               <Image
-                src="/logo.webp"
-                alt="E-Library Norton"
+                src="/ink-logo.png"
+                alt="INK E-Library"
                 width={36}
                 height={36}
                 className="h-full w-full object-contain"
               />
             </div>
             <span className="text-xl font-bold text-white">
-              E-Library<span className="text-[#DF900A]"> Norton</span>
+              E-Library<span className="text-[#DF900A]"> INK</span>
             </span>
           </div>
 
@@ -362,7 +362,7 @@ function SignUpPageContent() {
                   </label>
                   <Input
                     type="email"
-                    placeholder="sokha@student.norton.edu.kh"
+                    placeholder="sokha@student.ink.edu.kh"
                     value={form.email}
                     onChange={(e) => update("email", e.target.value)}
                     aria-invalid={Boolean(fieldErrors.email)}

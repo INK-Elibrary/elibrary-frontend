@@ -1,7 +1,7 @@
 import { getCanonicalUrl, getPageTitle, SITE_DESCRIPTION, SITE_IMAGE } from "@/lib/seo";
 
-const title = getPageTitle("Contact Norton University E-Library");
-const description = "Reach Norton University digital library support for membership, resource access, or technical assistance.";
+const title = getPageTitle("Contact INK E-Library");
+const description = "Reach Khmer New Generation Institute digital library support for membership, resource access, or technical assistance.";
 const url = getCanonicalUrl("/contact");
 
 export default function Head() {

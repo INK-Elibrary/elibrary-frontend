@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   title: {
     default: SITE_TITLE,
-    template: "%s | Norton University E-Library",
+    template: "%s | INK E-Library",
   },
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
@@ -66,8 +66,8 @@ export const metadata: Metadata = {
     images: [SITE_IMAGE],
   },
   icons: {
-    icon: "/logo.webp",
-    apple: "/logo.webp",
+    icon: "/ink-logo.png",
+    apple: "/ink-logo.png",
   },
   robots: {
     index: true,

@@ -1,7 +1,7 @@
 import { getCanonicalUrl, getPageTitle, SITE_IMAGE } from "@/lib/seo";
 
-const title = getPageTitle("Create Account — Norton University E-Library");
-const description = "Register for Norton University's digital library to access thousands of books, audio, and video resources.";
+const title = getPageTitle("Create Account — INK E-Library");
+const description = "Register for Khmer New Generation Institute's digital library to access thousands of books, audio, and video resources.";
 const url = getCanonicalUrl("/auth/signup");
 
 export default function Head() {

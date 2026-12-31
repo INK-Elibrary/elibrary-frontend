@@ -1,7 +1,7 @@
 import { getCanonicalUrl, getPageTitle, SITE_DESCRIPTION, SITE_IMAGE } from "@/lib/seo";
 
-const title = getPageTitle("Audio Library — Norton University E-Library");
-const description = "Explore audio lectures, spoken textbooks, and academic audio content in Norton University's digital library.";
+const title = getPageTitle("Audio Library — INK E-Library");
+const description = "Explore audio lectures, spoken textbooks, and academic audio content in Khmer New Generation Institute's digital library.";
 const url = getCanonicalUrl("/audios");
 
 export default function Head() {

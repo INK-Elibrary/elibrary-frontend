@@ -163,7 +163,7 @@ function SignInPageContent() {
       {/* Full-page background */}
       <Image
         src="/nu-building.jpg"
-        alt="Norton University"
+        alt="Khmer New Generation Institute"
         fill
         priority
         sizes="100vw"
@@ -179,8 +179,8 @@ function SignInPageContent() {
           <div className="flex items-center justify-center gap-3 mb-10">
             <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
               <Image
-                src="/logo.webp"
-                alt="E-Library Norton"
+                src="/ink-logo.png"
+                alt="INK E-Library"
                 width={48}
                 height={48}
                 className="h-full w-full object-contain"
@@ -188,7 +188,7 @@ function SignInPageContent() {
 
             </div>
             <span className="text-2xl font-extrabold">
-              E-Library<span className="text-[#DF900A]"> Norton</span>
+              E-Library<span className="text-[#DF900A]"> INK</span>
             </span>
           </div>
 
@@ -222,15 +222,15 @@ function SignInPageContent() {
           <div className="flex lg:hidden items-center justify-center gap-2 mb-8">
             <div className="w-9 h-9 rounded-lg bg-[#20659C] flex items-center justify-center">
               <Image
-                src="/logo.webp"
-                alt="E-Library Norton"
+                src="/ink-logo.png"
+                alt="INK E-Library"
                 width={36}
                 height={36}
                 className="h-full w-full object-contain"
               />
             </div>
             <span className="text-xl font-bold text-white">
-              E-Library<span className="text-[#DF900A]"> Norton</span>
+              E-Library<span className="text-[#DF900A]"> INK</span>
             </span>
           </div>
 

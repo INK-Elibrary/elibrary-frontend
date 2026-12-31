@@ -46,7 +46,7 @@ function getInitials(
 ) {
   if (firstName && lastName) return (firstName[0] + lastName[0]).toUpperCase();
   if (username) return username.slice(0, 2).toUpperCase();
-  return "NU";
+  return "INK";
 }
 
 function ProfilePageContent() {

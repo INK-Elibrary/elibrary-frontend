@@ -1,13 +1,13 @@
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://elibrary.nortonu.app"
 ).replace(/\/+$/, "");
-export const SITE_NAME = "Norton University E-Library";
-export const SITE_TITLE = "E-Library Norton — Norton University Digital Library";
+export const SITE_NAME = "INK E-Library";
+export const SITE_TITLE = "INK E-Library — Khmer New Generation Institute Digital Library";
 export const SITE_DESCRIPTION =
-  "Access thousands of academic books, audio lessons, videos, and learning resources from Norton University's digital library.";
+  "Access thousands of academic books, audio lessons, videos, and learning resources from Khmer New Generation Institute's digital library.";
 export const SITE_IMAGE = `${SITE_URL}/og-social.jpg`;
 export const SITE_KEYWORDS = [
-  "Norton University",
+  "Khmer New Generation Institute",
   "E-Library",
   "digital library",
   "academic books",
