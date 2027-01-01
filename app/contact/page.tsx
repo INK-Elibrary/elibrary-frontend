@@ -44,7 +44,7 @@ const contactInfo = [
     color: "text-[#DF900A]",
     bg: "bg-[#DF900A]/8 dark:bg-[#DF900A]/15",
     glow: "group-hover:shadow-[0_0_30px_rgba(223,144,10,0.15)]",
-  },  
+  },
   {
     icon: Mail,
     titleKey: "emailUs",
@@ -64,10 +64,30 @@ const contactInfo = [
 ];
 
 const quickLinks = [
-  { icon: BookOpen, labelKey: "generalInquiry", subject: "General Inquiry", type: "general" as const },
-  { icon: Headphones, labelKey: "technicalSupport", subject: "Technical Support", type: "bug" as const },
-  { icon: GraduationCap, labelKey: "academicResources", subject: "Academic Resources", type: "content" as const },
-  { icon: Shield, labelKey: "accountIssues", subject: "Account Issues", type: "account" as const },
+  {
+    icon: BookOpen,
+    labelKey: "generalInquiry",
+    subject: "General Inquiry",
+    type: "general" as const,
+  },
+  {
+    icon: Headphones,
+    labelKey: "technicalSupport",
+    subject: "Technical Support",
+    type: "bug" as const,
+  },
+  {
+    icon: GraduationCap,
+    labelKey: "academicResources",
+    subject: "Academic Resources",
+    type: "content" as const,
+  },
+  {
+    icon: Shield,
+    labelKey: "accountIssues",
+    subject: "Account Issues",
+    type: "account" as const,
+  },
 ];
 
 const faqs = [
@@ -138,7 +158,14 @@ function Particles() {
 export default function ContactPage() {
   const t = useTranslations("Contact");
   /* ── Form state ── */
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", type: "general" as "general" | "bug" | "feature" | "content" | "account", rating: 0 });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    type: "general" as "general" | "bug" | "feature" | "content" | "account",
+    rating: 0,
+  });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -171,7 +198,14 @@ export default function ContactPage() {
       setSent(true);
       setTimeout(() => {
         setSent(false);
-        setForm({ name: "", email: "", subject: "", message: "", type: "general", rating: 0 });
+        setForm({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
+          type: "general",
+          rating: 0,
+        });
       }, 4000);
     } catch {
       setError(t("sendError"));
@@ -193,7 +227,8 @@ export default function ContactPage() {
         <div
           className="absolute inset-0 opacity-[0.02] dark:opacity-[0.04]"
           style={{
-            backgroundImage: "radial-gradient(circle, #20659C 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(circle, #20659C 1px, transparent 1px)",
             backgroundSize: "28px 28px",
           }}
         />
@@ -214,7 +249,7 @@ export default function ContactPage() {
 
             {/* Heading */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1A1A1A] dark:text-white leading-tight opacity-0 animate-[heroReveal_0.5s_ease_0.2s_forwards]">
-              {t("heroTitle")} {" "}
+              {t("heroTitle")}{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#20659C] to-[#55B9EA]">
                 {t("heroTitleHighlight")}
               </span>
@@ -238,7 +273,8 @@ export default function ContactPage() {
         <div
           className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03]"
           style={{
-            backgroundImage: "radial-gradient(circle, #20659C 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(circle, #20659C 1px, transparent 1px)",
             backgroundSize: "48px 48px",
           }}
         />
@@ -248,10 +284,11 @@ export default function ContactPage() {
             {contactInfo.map((item, i) => (
               <div
                 key={item.titleKey}
-                className={`group relative transition-all duration-700 ${info.inView
+                className={`group relative transition-all duration-700 ${
+                  info.inView
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-8"
-                  }`}
+                }`}
                 style={{ transitionDelay: `${0.1 + 0.1 * i}s` }}
               >
                 {/* Hover glow */}
@@ -273,7 +310,10 @@ export default function ContactPage() {
                     {t(item.titleKey)}
                   </h3>
                   {item.lineKeys.map((lineKey) => (
-                    <p key={lineKey} className="text-sm text-[#5E5E5E] dark:text-gray-400 leading-relaxed">
+                    <p
+                      key={lineKey}
+                      className="text-sm text-[#5E5E5E] dark:text-gray-400 leading-relaxed"
+                    >
                       {t(lineKey)}
                     </p>
                   ))}
@@ -294,7 +334,8 @@ export default function ContactPage() {
         <div
           className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03]"
           style={{
-            backgroundImage: "radial-gradient(circle, #20659C 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(circle, #20659C 1px, transparent 1px)",
             backgroundSize: "48px 48px",
           }}
         />
@@ -303,10 +344,11 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-2 gap-10">
             {/* ── Contact Form ── */}
             <div
-              className={`transition-all duration-700 ${formSection.inView
+              className={`transition-all duration-700 ${
+                formSection.inView
                   ? "opacity-100 translate-x-0"
                   : "opacity-0 -translate-x-8"
-                }`}
+              }`}
             >
               <div className="relative">
                 {/* Hover glow */}
@@ -355,24 +397,34 @@ export default function ContactPage() {
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-sm font-medium text-[#1A1A1A] dark:text-gray-300 mb-1.5">
-                            {t("fullName")} <span className="text-xs text-gray-400">({t("optional")})</span>
+                            {t("fullName")}{" "}
+                            <span className="text-xs text-gray-400">
+                              ({t("optional")})
+                            </span>
                           </label>
                           <Input
                             placeholder={t("namePlaceholder")}
                             value={form.name}
-                            onChange={(e) => setForm({ ...form, name: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, name: e.target.value })
+                            }
                             className="bg-[#F8FAFC] dark:bg-gray-800/60 border-[#E2E8F0] dark:border-gray-700 focus:border-[#20659C] dark:focus:border-[#55B9EA] transition-colors"
                           />
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-[#1A1A1A] dark:text-gray-300 mb-1.5">
-                            {t("emailAddress")} <span className="text-xs text-gray-400">({t("optional")})</span>
+                            {t("emailAddress")}{" "}
+                            <span className="text-xs text-gray-400">
+                              ({t("optional")})
+                            </span>
                           </label>
                           <Input
                             type="email"
                             placeholder="student@ink.edu.kh"
                             value={form.email}
-                            onChange={(e) => setForm({ ...form, email: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, email: e.target.value })
+                            }
                             className="bg-[#F8FAFC] dark:bg-gray-800/60 border-[#E2E8F0] dark:border-gray-700 focus:border-[#20659C] dark:focus:border-[#55B9EA] transition-colors"
                           />
                         </div>
@@ -386,12 +438,21 @@ export default function ContactPage() {
                           </label>
                           <select
                             value={form.type}
-                            onChange={(e) => setForm({ ...form, type: e.target.value as typeof form.type })}
+                            onChange={(e) =>
+                              setForm({
+                                ...form,
+                                type: e.target.value as typeof form.type,
+                              })
+                            }
                             className="w-full h-9 rounded-lg border bg-[#F8FAFC] dark:bg-gray-800/60 border-[#E2E8F0] dark:border-gray-700 focus:border-[#20659C] dark:focus:border-[#55B9EA] focus:ring-1 focus:ring-[#20659C]/20 dark:focus:ring-[#55B9EA]/20 px-3 text-sm transition-colors outline-none dark:text-white"
                           >
-                            <option value="general">{t("generalInquiry")}</option>
+                            <option value="general">
+                              {t("generalInquiry")}
+                            </option>
                             <option value="bug">{t("bugReport")}</option>
-                            <option value="feature">{t("featureRequest")}</option>
+                            <option value="feature">
+                              {t("featureRequest")}
+                            </option>
                             <option value="content">{t("contentIssue")}</option>
                             <option value="account">{t("accountHelp")}</option>
                           </select>
@@ -404,7 +465,9 @@ export default function ContactPage() {
                             required
                             placeholder={t("subjectPlaceholder")}
                             value={form.subject}
-                            onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, subject: e.target.value })
+                            }
                             className="bg-[#F8FAFC] dark:bg-gray-800/60 border-[#E2E8F0] dark:border-gray-700 focus:border-[#20659C] dark:focus:border-[#55B9EA] transition-colors"
                           />
                         </div>
@@ -419,7 +482,9 @@ export default function ContactPage() {
                           rows={5}
                           placeholder={t("messagePlaceholder")}
                           value={form.message}
-                          onChange={(e) => setForm({ ...form, message: e.target.value })}
+                          onChange={(e) =>
+                            setForm({ ...form, message: e.target.value })
+                          }
                           className="w-full rounded-lg border bg-[#F8FAFC] dark:bg-gray-800/60 border-[#E2E8F0] dark:border-gray-700 focus:border-[#20659C] dark:focus:border-[#55B9EA] focus:ring-1 focus:ring-[#20659C]/20 dark:focus:ring-[#55B9EA]/20 px-3 py-2 text-sm transition-colors outline-none resize-none dark:text-white placeholder:text-gray-400"
                         />
                       </div>
@@ -427,14 +492,22 @@ export default function ContactPage() {
                       {/* Star Rating */}
                       <div>
                         <label className="block text-sm font-medium text-[#1A1A1A] dark:text-gray-300 mb-1.5">
-                          {t("rateExperience")} <span className="text-xs text-gray-400">({t("optional")})</span>
+                          {t("rateExperience")}{" "}
+                          <span className="text-xs text-gray-400">
+                            ({t("optional")})
+                          </span>
                         </label>
                         <div className="flex items-center gap-1">
                           {[1, 2, 3, 4, 5].map((star) => (
                             <button
                               key={star}
                               type="button"
-                              onClick={() => setForm({ ...form, rating: form.rating === star ? 0 : star })}
+                              onClick={() =>
+                                setForm({
+                                  ...form,
+                                  rating: form.rating === star ? 0 : star,
+                                })
+                              }
                               className="p-0.5 transition-transform hover:scale-110"
                             >
                               <Star
@@ -461,9 +534,26 @@ export default function ContactPage() {
                       >
                         {sending ? (
                           <span className="flex items-center gap-2">
-                            <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" className="opacity-25" />
-                              <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="opacity-75" />
+                            <svg
+                              className="w-4 h-4 animate-spin"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                            >
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="10"
+                                stroke="currentColor"
+                                strokeWidth="3"
+                                className="opacity-25"
+                              />
+                              <path
+                                d="M4 12a8 8 0 018-8"
+                                stroke="currentColor"
+                                strokeWidth="3"
+                                strokeLinecap="round"
+                                className="opacity-75"
+                              />
                             </svg>
                             {t("sending")}
                           </span>
@@ -491,7 +581,13 @@ export default function ContactPage() {
                       <button
                         key={link.labelKey}
                         type="button"
-                        onClick={() => setForm({ ...form, subject: link.subject, type: link.type })}
+                        onClick={() =>
+                          setForm({
+                            ...form,
+                            subject: link.subject,
+                            type: link.type,
+                          })
+                        }
                         className="group/link flex items-center gap-2.5 p-3 rounded-xl bg-[#F8FAFC] dark:bg-gray-800/60 border border-transparent hover:border-[#20659C]/20 dark:hover:border-[#55B9EA]/20 transition-all duration-200 text-left"
                       >
                         <link.icon className="w-4 h-4 text-[#20659C] dark:text-[#55B9EA] shrink-0" />
@@ -508,17 +604,18 @@ export default function ContactPage() {
 
             {/* ── Map ── */}
             <div
-              className={`transition-all duration-700 ${formSection.inView
+              className={`transition-all duration-700 ${
+                formSection.inView
                   ? "opacity-100 translate-x-0"
                   : "opacity-0 translate-x-8"
-                }`}
+              }`}
               style={{ transitionDelay: "0.15s" }}
             >
               <div className="relative h-full min-h-[500px] rounded-2xl overflow-hidden bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border border-[#E2E8F0]/60 dark:border-gray-800/60">
                 {/* Map embed */}
                 <iframe
                   title={t("mapTitle")}
-                  src="https://www.google.com/maps?q=11.5881108,104.9301205&z=17&output=embed"
+                  src="https://www.google.com/maps?q=11.5641664,104.8883196&z=17&output=embed"
                   className="w-full h-full absolute inset-0"
                   style={{ border: 0, minHeight: "500px" }}
                   allowFullScreen
@@ -543,7 +640,7 @@ export default function ContactPage() {
                       </div>
                     </div>
                     <a
-                      href="https://maps.app.goo.gl/YRcTRsQC5p2M2WjV7"
+                      href="https://maps.app.goo.gl/pPEb3cjtbDNM4Qom8"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-[#20659C] dark:text-[#55B9EA] hover:underline"
@@ -569,7 +666,8 @@ export default function ContactPage() {
         <div
           className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03]"
           style={{
-            backgroundImage: "radial-gradient(circle, #20659C 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(circle, #20659C 1px, transparent 1px)",
             backgroundSize: "48px 48px",
           }}
         />
@@ -577,8 +675,11 @@ export default function ContactPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           {/* Header */}
           <div
-            className={`text-center mb-12 transition-all duration-700 ${faqSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-              }`}
+            className={`text-center mb-12 transition-all duration-700 ${
+              faqSection.inView
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+            }`}
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#DF900A]/10 dark:bg-[#DF900A]/20 text-[#DF900A] text-xs font-bold uppercase tracking-wider mb-4">
               <HelpCircle className="w-3.5 h-3.5" />
@@ -597,10 +698,11 @@ export default function ContactPage() {
             {faqs.map((faq, i) => (
               <div
                 key={i}
-                className={`transition-all duration-700 ${faqSection.inView
+                className={`transition-all duration-700 ${
+                  faqSection.inView
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-6"
-                  }`}
+                }`}
                 style={{ transitionDelay: `${0.1 + 0.08 * i}s` }}
               >
                 <div className="relative group">
@@ -608,10 +710,11 @@ export default function ContactPage() {
                   <div className="absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 blur-sm transition-all duration-500 bg-gradient-to-br from-[#20659C]/10 to-[#55B9EA]/10" />
 
                   <div
-                    className={`relative rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border transition-all duration-300 ${openFaq === i
+                    className={`relative rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border transition-all duration-300 ${
+                      openFaq === i
                         ? "border-[#20659C]/30 dark:border-[#55B9EA]/30 shadow-md"
                         : "border-[#E2E8F0]/60 dark:border-gray-800/60 group-hover:border-[#20659C]/15 dark:group-hover:border-[#55B9EA]/15"
-                      }`}
+                    }`}
                   >
                     <button
                       type="button"
@@ -622,13 +725,17 @@ export default function ContactPage() {
                         {t(faq.questionKey)}
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 shrink-0 text-[#20659C] dark:text-[#55B9EA] transition-transform duration-300 ${openFaq === i ? "rotate-180" : ""
-                          }`}
+                        className={`w-5 h-5 shrink-0 text-[#20659C] dark:text-[#55B9EA] transition-transform duration-300 ${
+                          openFaq === i ? "rotate-180" : ""
+                        }`}
                       />
                     </button>
                     <div
-                      className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? "max-h-48 opacity-100" : "max-h-0 opacity-0"
-                        }`}
+                      className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                        openFaq === i
+                          ? "max-h-48 opacity-100"
+                          : "max-h-0 opacity-0"
+                      }`}
                     >
                       <p className="px-5 pb-5 text-sm text-[#5E5E5E] dark:text-gray-400 leading-relaxed">
                         {t(faq.answerKey)}
@@ -651,8 +758,11 @@ export default function ContactPage() {
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className={`relative overflow-hidden rounded-3xl transition-all duration-700 ${ctaSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
+            className={`relative overflow-hidden rounded-3xl transition-all duration-700 ${
+              ctaSection.inView
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
+            }`}
           >
             {/* Gradient background */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#20659C] via-[#1a5287] to-[#154570]" />
@@ -665,7 +775,8 @@ export default function ContactPage() {
             <div
               className="absolute inset-0 opacity-[0.06]"
               style={{
-                backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
+                backgroundImage:
+                  "radial-gradient(circle, white 1px, transparent 1px)",
                 backgroundSize: "24px 24px",
               }}
             />

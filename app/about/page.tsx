@@ -16,10 +16,14 @@ import {
   Zap,
   Star,
   Mail,
+  Phone,
+  MapPin,
   Cpu,
+  GraduationCap,
+  Library,
+  Facebook,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useTranslations } from "next-intl";
 
@@ -29,77 +33,87 @@ const values = [
     icon: BookOpen,
     titleKey: "valueOpenTitle",
     descriptionKey: "valueOpenDescription",
-    bg: "bg-[#20659C]",
-    glow: "group-hover:shadow-[0_0_30px_rgba(32,101,156,0.3)]",
+    iconBg:
+      "bg-[#20659C]/10 text-[#20659C] dark:bg-[#55B9EA]/15 dark:text-[#55B9EA]",
   },
   {
     icon: Globe,
     titleKey: "valueInnovationTitle",
     descriptionKey: "valueInnovationDescription",
-    bg: "bg-[#55B9EA]",
-    glow: "group-hover:shadow-[0_0_30px_rgba(85,185,234,0.3)]",
+    iconBg:
+      "bg-[#55B9EA]/15 text-[#20659C] dark:bg-[#55B9EA]/15 dark:text-[#55B9EA]",
   },
   {
     icon: Users,
     titleKey: "valueCommunityTitle",
     descriptionKey: "valueCommunityDescription",
-    bg: "bg-[#DF900A]",
-    glow: "group-hover:shadow-[0_0_30px_rgba(223,144,10,0.3)]",
+    iconBg:
+      "bg-[#DF900A]/10 text-[#DF900A] dark:bg-[#DF900A]/15 dark:text-[#f5b942]",
   },
   {
     icon: Award,
     titleKey: "valueExcellenceTitle",
     descriptionKey: "valueExcellenceDescription",
-    bg: "bg-emerald-500",
-    glow: "group-hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]",
+    iconBg:
+      "bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
   },
 ];
 
-const members = [
+const degrees = [
   {
-    index: "00",
-    name: "Hoeurn Chanthorn",
-    roleKey: "roleAdvisor",
-    photo: "/teams/advisor.jpg",
-    bioKey: "advisorBio",
-    isLeader: false,
-    isAdvisor: true,
+    number: "01",
+    titleKey: "degreeAssociate",
+    descriptionKey: "degreeAssociateDescription",
   },
   {
-    index: "01",
-    name: "Chan Samnang",
-    roleKey: "roleDeveloper",
-    photo: "/teams/samnang.jpg",
-    bioKey: "samnangBio",
-    isLeader: true,
-    isAdvisor: false,
+    number: "02",
+    titleKey: "degreeBachelor",
+    descriptionKey: "degreeBachelorDescription",
   },
   {
-    index: "02",
-    name: "Dok Dara",
-    roleKey: "roleDeveloper",
-    photo: "/teams/dara.jpg",
-    bioKey: "daraBio",
-    isLeader: false,
-    isAdvisor: false,
+    number: "03",
+    titleKey: "degreeMaster",
+    descriptionKey: "degreeMasterDescription",
+  },
+];
+
+const fieldKeys = [
+  "fieldComputerScience",
+  "fieldLaw",
+  "fieldEnglish",
+  "fieldPublicAdmin",
+  "fieldManagement",
+  "fieldMarketing",
+  "fieldBanking",
+  "fieldEconomics",
+  "fieldAccounting",
+  "fieldTourism",
+];
+
+const missionFeatures = [
+  "missionFeatureBooks",
+  "missionFeatureCategories",
+  "missionFeatureAi",
+  "missionFeatureAccess",
+  "missionFeatureFree",
+];
+
+const visionItems = [
+  {
+    icon: Globe,
+    labelKey: "visionRegional",
+    descKey: "visionRegionalDescription",
+  },
+  { icon: Cpu, labelKey: "visionAi", descKey: "visionAiDescription" },
+  {
+    icon: Heart,
+    labelKey: "visionStudent",
+    descKey: "visionStudentDescription",
   },
   {
-    index: "03",
-    name: "Rorsat Sorphiny",
-    roleKey: "roleDeveloper",
-    photo: "/teams/sorphiny.jpg",
-    bioKey: "sorphinyBio",
-    isLeader: false,
-    isAdvisor: false,
-  },
-  {
-    index: "04",
-    name: "Hoeung Phearun",
-    roleKey: "roleDeveloper",
-    photo: "/teams/phearun.jpg",
-    bioKey: "phearunBio",
-    isLeader: false,
-    isAdvisor: false,
+    icon: Sparkles,
+    labelKey: "visionEvolving",
+    descKey: "visionEvolvingDescription",
   },
 ];
 
@@ -112,56 +126,42 @@ const milestones = [
 ];
 
 const techStack = [
-  { name: "Next.js",      logo: "/logos/nextjs.svg" },
-  { name: "React",        logo: "/logos/react.svg" },
-  { name: "TypeScript",   logo: "/logos/typescript.svg" },
-  { name: "Express.js",   logo: "/logos/express.svg" },
-  { name: "PostgreSQL",   logo: "/logos/postgresql.svg" },
+  { name: "Next.js", logo: "/logos/nextjs.svg" },
+  { name: "React", logo: "/logos/react.svg" },
+  { name: "TypeScript", logo: "/logos/typescript.svg" },
+  { name: "Express.js", logo: "/logos/express.svg" },
+  { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
   { name: "Tailwind CSS", logo: "/logos/tailwind.svg" },
-  { name: "Docker",       logo: "/logos/docker.svg" },
-  { name: "Nginx",        logo: "/logos/nginx.svg" },
-  { name: "Redis",        logo: "/logos/redis.svg" },
-  { name: "Cloudflare R2",logo: "/logos/cloudflare.svg" },
-  { name: "Gemini AI",    logo: "/logos/gemini.png" },
+  { name: "Docker", logo: "/logos/docker.svg" },
+  { name: "Nginx", logo: "/logos/nginx.svg" },
+  { name: "Redis", logo: "/logos/redis.svg" },
+  { name: "Cloudflare R2", logo: "/logos/cloudflare.svg" },
+  { name: "Gemini AI", logo: "/logos/gemini.png" },
 ];
 
-function TechCard({ tech }: { tech: { name: string; logo: string } }) {
-  return (
-    <div className="flex flex-col items-center gap-2.5 min-w-max select-none">
-      <div className="w-[72px] h-[72px] rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 grid place-items-center">
-        <img
-          alt={tech.name}
-          src={tech.logo}
-          width={44}
-          height={44}
-          className="w-11 h-11 object-contain"
-          draggable={false}
-        />
-      </div>
-      <p className="text-[11px] font-semibold text-gray-500 dark:text-gray-400 whitespace-nowrap">{tech.name}</p>
-    </div>
-  );
-}
-
-/* ── useInView hook ── */
-function useInView(threshold = 0.15) {
+/* ── Hooks ── */
+function useInView(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect(); } },
-      { threshold }
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { threshold, rootMargin: "0px 0px -40px 0px" },
     );
     obs.observe(el);
     return () => obs.disconnect();
   }, [threshold]);
-  return { ref, inView };
+  return [ref, inView] as const;
 }
 
-/* ── Animated counter ── */
-function useCounter(target: number, duration = 2000, active = false) {
+function useCounter(target: number, duration = 1800, active = false) {
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (!active) return;
@@ -177,158 +177,54 @@ function useCounter(target: number, duration = 2000, active = false) {
   return count;
 }
 
-/* ── Floating particles ── */
-function Particles() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {Array.from({ length: 15 }).map((_, i) => (
-        <div
-          key={i}
-          className="absolute w-1 h-1 rounded-full bg-white/30"
-          style={{
-            left: `${(i * 37 + 13) % 100}%`,
-            top: `${(i * 53 + 7) % 100}%`,
-            animation: `hero-float ${4 + (i % 6)}s ease-in-out infinite`,
-            animationDelay: `${(i * 0.4) % 5}s`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-/* ── Stat item ── */
-function StatItem({ value, suffix, label, active }: { value: number; suffix: string; label: string; active: boolean }) {
-  const count = useCounter(value, 2000, active);
+/* ── Small components ── */
+function Stat({
+  value,
+  suffix = "",
+  label,
+  active,
+  accent = false,
+}: {
+  value: number;
+  suffix?: string;
+  label: string;
+  active: boolean;
+  accent?: boolean;
+}) {
+  const count = useCounter(value, 1800, active);
   return (
     <div className="text-center">
-      <p className="text-3xl sm:text-4xl font-extrabold text-white">
-        {count.toLocaleString()}{suffix}
+      <p
+        className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight ${
+          accent ? "text-[#DF900A]" : "text-[#20659C] dark:text-[#55B9EA]"
+        }`}
+      >
+        {count.toLocaleString()}
+        {suffix}
       </p>
-      <p className="text-sm text-white/60 mt-1">{label}</p>
+      <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1.5 font-medium">
+        {label}
+      </p>
     </div>
   );
 }
 
-/* ── Unified Team Card (advisor + members) ── */
-function TeamMemberCard({ member, delay }: { member: typeof members[0]; delay: number }) {
-  const t = useTranslations("About");
-  const [imgError, setImgError] = useState(false);
-  const accent = member.isAdvisor ? "#DF900A" : "#00D0B2";
-  const accentAlt = member.isAdvisor ? "#f5b942" : "#00cfff";
-  const borderAlpha = member.isAdvisor ? "rgba(223,144,10,0.12)" : "rgba(0,208,178,0.12)";
-  const tickAlpha = member.isAdvisor ? "rgba(223,144,10,0.35)" : "rgba(0,208,178,0.35)";
-  const viaColor = member.isAdvisor ? "#DF900A" : "#00D0B2";
-  const ringGradient = member.isAdvisor
-    ? `conic-gradient(from 0deg, #DF900A, #f5b942, transparent, transparent, #DF900A)`
-    : `conic-gradient(from 0deg, #00D0B2, #00cfff, transparent, transparent, #00D0B2)`;
-  const glowColor = member.isAdvisor ? "rgba(223,144,10,0.20)" : "rgba(0,208,178,0.20)";
-  const indexColor = member.isAdvisor ? "rgba(223,144,10,0.5)" : "rgba(0,208,178,0.5)";
-
+function TechCard({ tech }: { tech: { name: string; logo: string } }) {
   return (
-    <div
-      className="group relative bg-white/70 dark:bg-gray-900/80 backdrop-blur-sm rounded-2xl overflow-hidden text-center flex flex-col opacity-0 hover:-translate-y-1 hover:shadow-xl transition-all duration-500"
-      style={{
-        animation: `heroReveal 0.6s ease-out ${delay}s forwards`,
-        border: `1px solid ${borderAlpha}`,
-      }}
-    >
-      {/* Corner ticks */}
-      <span className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 rounded-tl-sm pointer-events-none" style={{ borderColor: tickAlpha }} />
-      <span className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 rounded-tr-sm pointer-events-none" style={{ borderColor: tickAlpha }} />
-      <span className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 rounded-bl-sm pointer-events-none" style={{ borderColor: tickAlpha }} />
-      <span className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 rounded-br-sm pointer-events-none" style={{ borderColor: tickAlpha }} />
-
-      {/* Accent top line */}
-      <div
-        className="absolute top-0 left-0 right-0 h-[2px] opacity-60"
-        style={{ background: `linear-gradient(to right, transparent, ${viaColor}, transparent)` }}
-      />
-
-      {/* Node badge */}
-      <div className="absolute top-3 right-4 text-[0.62rem] font-bold tracking-widest" style={{ color: indexColor }}>
-        {member.index}
-      </div>
-
-      <div className="flex flex-col items-center px-6 pt-8 pb-6 flex-1">
-        {/* Photo with spinning ring */}
-        <div className="relative mb-5">
-          <div
-            className="absolute inset-0 rounded-full p-[3px] animate-spin"
-            style={{ animationDuration: "6s", background: ringGradient }}
-          />
-          <div
-            className="absolute inset-0 rounded-full blur-md scale-110"
-            style={{ background: glowColor }}
-          />
-          <div
-            className="relative w-[160px] h-[160px] rounded-full overflow-hidden border-[3px] border-white dark:border-gray-900"
-            style={{ boxShadow: `0 0 0 1px ${borderAlpha}`, background: `${borderAlpha}` }}
-          >
-            {!imgError ? (
-              <img
-                src={member.photo}
-                alt={member.name}
-                width={160}
-                height={160}
-                className="w-full h-full object-cover object-top"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <span
-                className="w-full h-full flex items-center justify-center text-2xl font-bold"
-                style={{ color: accent }}
-              >
-                {member.name.split(" ").map((w: string) => w[0]).join("")}
-              </span>
-            )}
-          </div>
-          {/* Status dot */}
-          <span className="absolute bottom-2 right-2 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white dark:border-gray-900 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
-        </div>
-
-        {/* Name */}
-        <h3 className="text-[1.05rem] font-bold text-gray-900 dark:text-white tracking-tight mb-1">
-          {member.name}
-        </h3>
-        {/* Role */}
-        <p className="text-[0.72rem] font-semibold tracking-widest uppercase mb-3" style={{ color: accent }}>
-          {t(member.roleKey)}
-        </p>
-
-        {/* Divider */}
-        <div
-          className="w-7 h-px mx-auto mb-3 rounded-sm opacity-45"
-          style={{ background: `linear-gradient(to right, ${accent}, ${accentAlt})` }}
+    <div className="flex flex-col items-center gap-2.5 min-w-max select-none">
+      <div className="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-2xl bg-white dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 grid place-items-center">
+        <img
+          alt={tech.name}
+          src={tech.logo}
+          width={44}
+          height={44}
+          className="w-8 h-8 sm:w-11 sm:h-11 object-contain"
+          draggable={false}
         />
-
-        {/* Bio */}
-        <p className="text-[0.82rem] text-gray-400 dark:text-gray-500 leading-relaxed italic mb-4">
-          <span className="not-italic" style={{ color: `${accent}99` }}>&gt; </span>
-          {t(member.bioKey)}
-          <span className="not-italic" style={{ color: `${accent}99` }}> _</span>
-        </p>
-
-        {/* Badge */}
-        <div className="mt-auto">
-          {member.isAdvisor ? (
-            <span className="text-[0.68rem] font-bold tracking-[0.14em] uppercase rounded-full px-4 py-1.5 text-[#DF900A] bg-[rgba(223,144,10,0.06)] border border-[rgba(223,144,10,0.2)]">
-              {t("projectAdvisor")}
-            </span>
-          ) : member.isLeader ? (
-            <span className="text-[0.68rem] font-bold tracking-[0.14em] uppercase rounded-full px-4 py-1.5 text-[#c97000] bg-[rgba(200,120,0,0.06)] border border-[rgba(200,120,0,0.2)]">
-              {t("teamLeader")}
-            </span>
-          ) : (
-            <span className="text-[0.68rem] font-bold tracking-[0.14em] uppercase rounded-full px-4 py-1.5 text-[#00D0B2] bg-[rgba(0,208,178,0.06)] border border-[rgba(0,208,178,0.18)]">
-              {t("member")}
-            </span>
-          )}
-        </div>
       </div>
+      <p className="text-[11px] font-semibold text-gray-500 dark:text-gray-400 whitespace-nowrap">
+        {tech.name}
+      </p>
     </div>
   );
 }
@@ -338,287 +234,604 @@ function TeamMemberCard({ member, delay }: { member: typeof members[0]; delay: n
    ═══════════════════════════════════════════════ */
 export default function AboutPage() {
   const t = useTranslations("About");
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
-  const stats = useInView(0.3);
-  const story = useInView();
-  const techSection = useInView();
-  const valuesSection = useInView();
-  const teamSection = useInView();
-  const cta = useInView();
+  const [statsRef, statsInView] = useInView(0.25);
+  const [instituteRef, instituteInView] = useInView();
+  const [missionVisionRef, missionVisionInView] = useInView();
+  const [valuesRef, valuesInView] = useInView();
+  const [journeyRef, journeyInView] = useInView();
+  const [techRef, techInView] = useInView();
+  const [ctaRef, ctaInView] = useInView();
 
   return (
-    <>
-      {/* ══════════════ HERO ══════════════ */}
-      <section className="relative min-h-[100vh] flex flex-col items-center justify-center text-center overflow-hidden bg-white dark:bg-gray-950">
-
-        {/* ── Soft colour blobs (light mode: pastel, dark mode: deeper) ── */}
+    <div className="overflow-x-clip">
+      {/* ══════════════ 1. HERO ══════════════ */}
+      <section className="relative overflow-hidden bg-white dark:bg-gray-950 pt-24 sm:pt-28 pb-14 sm:pb-20">
+        {/* Soft background blobs */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-5%]  w-[500px] h-[500px] rounded-full bg-[#b2f0e8]/50 dark:bg-[#0d3a61]/40 blur-[120px]" />
-          <div className="absolute top-[-5%]  right-[-5%] w-[450px] h-[450px] rounded-full bg-[#c3d9f5]/60 dark:bg-[#1a2d42]/50 blur-[120px]" />
-          <div className="absolute bottom-10  left-1/4    w-[400px] h-[400px] rounded-full bg-[#ddd6fe]/40 dark:bg-[#20659C]/20 blur-[100px]" />
-          <div className="absolute bottom-0   right-1/4   w-[350px] h-[350px] rounded-full bg-[#fde68a]/20 dark:bg-[#DF900A]/10 blur-[100px]" />
+          <div className="absolute -top-24 -left-20 w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] rounded-full bg-[#55B9EA]/15 dark:bg-[#0d3a61]/40 blur-[110px]" />
+          <div className="absolute top-10 -right-24 w-[240px] h-[240px] sm:w-[380px] sm:h-[380px] rounded-full bg-[#20659C]/10 dark:bg-[#20659C]/20 blur-[110px]" />
+          <div className="absolute bottom-0 left-1/3 w-[200px] h-[200px] sm:w-[320px] sm:h-[320px] rounded-full bg-[#DF900A]/10 dark:bg-[#DF900A]/10 blur-[100px]" />
         </div>
 
-        {/* ── Faint dot grid ── */}
-        <div className="absolute inset-0 opacity-[0.25] dark:opacity-[0.08]"
-          style={{ backgroundImage: "radial-gradient(circle, #94a3b8 1px, transparent 1px)", backgroundSize: "36px 36px" }}
+        {/* Faint dot grid */}
+        <div
+          className="absolute inset-0 opacity-[0.2] dark:opacity-[0.06] pointer-events-none"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, #94a3b8 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+          }}
         />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6 py-28">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left column */}
+            <div className="lg:col-span-7 text-center lg:text-left">
+              <div
+                className="opacity-0"
+                style={{ animation: "heroReveal 0.6s ease-out 0.05s forwards" }}
+              >
+                <Badge className="mb-6 bg-[#20659C]/10 text-[#20659C] dark:bg-[#55B9EA]/15 dark:text-[#55B9EA] border-[#20659C]/20 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider gap-1.5 rounded-full">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  {t("heroEyebrow")}
+                </Badge>
+              </div>
 
-          {/* ── Eyebrow label ── */}
-          <div
-            className="inline-flex items-center gap-3 mb-8 opacity-0"
-            style={{ animation: "heroReveal 0.6s ease-out 0.1s forwards" }}
-          >
-            <div className="h-px w-10 bg-[#20659C]/40" />
-            <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#20659C] dark:text-[#55B9EA]">
-              {t("university")}
-            </span>
-            <div className="h-px w-10 bg-[#20659C]/40" />
-          </div>
+              <h1
+                className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#1A1A1A] dark:text-white mb-6 break-words [overflow-wrap:anywhere] text-balance opacity-0"
+                style={{
+                  animation: "heroReveal 0.65s ease-out 0.18s forwards",
+                }}
+              >
+                <span className="block">{t("heroTitle")}</span>
+                <span className="block mt-1 bg-gradient-to-r from-[#20659C] to-[#55B9EA] bg-clip-text text-transparent">
+                  {t("heroTitleHighlight")}
+                </span>
+              </h1>
 
-          {/* ── Headline ── */}
-          <h1
-            className="text-5xl sm:text-6xl lg:text-[5.5rem] font-extrabold leading-[1.05] tracking-tight mb-7 opacity-0"
-            style={{ animation: "heroReveal 0.7s ease-out 0.25s forwards" }}
-          >
-            <span className="text-gray-900 dark:text-white block">{t("heroMeet")}</span>
-            <span className="block text-[#20659C] dark:text-[#55B9EA]">
-              {t("heroDigital")}
-            </span>
-            <span className="block text-gray-400 dark:text-gray-500">
-              {t("heroLibrary")}
-            </span>
-          </h1>
-
-          {/* ── Subtitle ── */}
-          <p
-            className="text-base sm:text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto mb-10 leading-relaxed opacity-0"
-            style={{ animation: "heroReveal 0.7s ease-out 0.45s forwards" }}
-          >
-            {t("heroDescription")}
-          </p>
-
-          {/* ── CTA buttons ── */}
-          <div
-            className="flex flex-col sm:flex-row gap-3 justify-center opacity-0"
-            style={{ animation: "heroReveal 0.7s ease-out 0.6s forwards" }}
-          >
-            <Button
-              size="lg"
-              asChild
-              className="bg-[#20659C] hover:bg-[#1a5287] text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.03] gap-2 font-semibold rounded-xl px-8"
-            >
-              <Link href="/books">{t("ourLibrary")}</Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              asChild
-              className="border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 gap-2 rounded-xl px-8 font-semibold"
-            >
-              <Link href="#team">{t("meetTeam")}</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════ STATS BAR ══════════════ */}
-      <section ref={stats.ref} className="bg-white dark:bg-gray-950 border-y border-gray-100 dark:border-gray-800 py-12">
-        <div className="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-10">
-          {[
-            { value: 5,     suffix: "",  labelKey: "statsTeamMembers",    color: "text-[#20659C] dark:text-[#55B9EA]" },
-            { value: 15000, suffix: "+", labelKey: "statsDigitalBooks",   color: "text-[#20659C] dark:text-[#55B9EA]" },
-            { value: 8500,  suffix: "+", labelKey: "statsActiveStudents", color: "text-[#DF900A]" },
-            { value: 6,     suffix: "",  labelKey: "statsYearsGrowth",    color: "text-[#20659C] dark:text-[#55B9EA]" },
-          ].map((s) => (
-            <div key={s.labelKey} className="text-center">
-              <p className={`text-4xl font-extrabold ${s.color}`}>
-                <span>{stats.inView ? s.value.toLocaleString() : "0"}</span>{s.suffix}
+              <p
+                className="text-sm sm:text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8 opacity-0"
+                style={{
+                  animation: "heroReveal 0.65s ease-out 0.32s forwards",
+                }}
+              >
+                {t("heroDescription")}
               </p>
-              <p className="text-sm text-gray-400 mt-1 font-medium">{t(s.labelKey)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
-      {/* ══════════════ OUR STORY ══════════════ */}
-      <section ref={story.ref} className="py-24 bg-white dark:bg-gray-950 relative overflow-hidden">
-        <div className="absolute top-20 right-0 w-72 h-72 rounded-full bg-[#20659C]/5 blur-3xl" />
-        <div className="absolute bottom-20 left-0 w-72 h-72 rounded-full bg-[#DF900A]/5 blur-3xl" />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`text-center mb-14 transition-all duration-700 ${story.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            <Badge className="mb-4 bg-[#DF900A]/10 text-[#DF900A] border-[#DF900A]/20">{t("journey")}</Badge>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A1A1A] dark:text-white">
-              {t("storyTitle")} {" "}
-              <span className="bg-gradient-to-r from-[#20659C] to-[#55B9EA] bg-clip-text text-transparent">{t("storyHighlight")}</span>
-            </h2>
-          </div>
-
-          {/* Two glass cards */}
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            {/* How It Started */}
-            <div className={`transition-all duration-700 delay-100 ${story.inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"}`}>
-              <Card className="h-full bg-gradient-to-br from-[#F0F7FF] to-white dark:from-[#1a2d42] dark:to-gray-800/80 border border-[#20659C]/15 rounded-3xl p-8 shadow-sm hover:shadow-lg transition-shadow duration-300">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#20659C] flex items-center justify-center shadow-md">
-                    <Zap className="w-5 h-5 text-white" />
-                  </div>
-                  <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{t("howStarted")}</h3>
-                </div>
-                <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-6">
-                  {t("howStartedDescription")}
-                </p>
-                <div className="space-y-3">
-                  {milestones.map((m, i) => {
-                    const MIcon = m.icon;
-                    return (
-                      <div key={i} className="flex items-start gap-3">
-                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#20659C] to-[#55B9EA] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                          <MIcon className="w-3.5 h-3.5" />
-                        </div>
-                        <div>
-                          <span className="text-[11px] font-bold text-[#DF900A] uppercase tracking-wider">{m.year}</span>
-                          <p className="text-sm text-gray-500 dark:text-gray-400 leading-snug">{t(m.eventKey)}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </Card>
+              <div
+                className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start opacity-0"
+                style={{
+                  animation: "heroReveal 0.65s ease-out 0.45s forwards",
+                }}
+              >
+                <Button
+                  size="lg"
+                  asChild
+                  className="w-full sm:w-auto bg-[#20659C] hover:bg-[#1a5287] text-white shadow-sm hover:shadow-md transition-all rounded-xl px-7 font-semibold gap-2"
+                >
+                  <Link href="/books">
+                    {t("ourLibrary")}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  asChild
+                  className="w-full sm:w-auto border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl px-7 font-semibold"
+                >
+                  <Link href="#institute">{t("exploreInstitute")}</Link>
+                </Button>
+              </div>
             </div>
 
-            {/* Our Mission */}
-            <div className={`transition-all duration-700 delay-200 ${story.inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-12"}`}>
-              <Card className="h-full bg-gradient-to-br from-[#20659C] to-[#0d3a61] rounded-3xl p-8 shadow-lg border-0 text-white overflow-hidden relative">
-                <div className="absolute top-0 right-0 w-56 h-56 rounded-full bg-[#55B9EA]/20 blur-[60px]" />
+            {/* Right column — Institute card */}
+            <div
+              className="lg:col-span-5 opacity-0"
+              style={{ animation: "heroReveal 0.7s ease-out 0.35s forwards" }}
+            >
+              <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#20659C] to-[#0d3a61] text-white p-6 sm:p-8 shadow-lg overflow-hidden text-left">
+                <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#55B9EA]/20 blur-[50px] pointer-events-none" />
+                <div className="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-[#DF900A]/15 blur-[50px] pointer-events-none" />
+
                 <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
-                      <Target className="w-5 h-5 text-white" />
+                  <div className="flex items-center gap-4 mb-6">
+                    <img
+                      src="/ink-logo.png"
+                      alt="Khmer New Generation Institute"
+                      width={80}
+                      height={80}
+                      className="w-16 h-16 sm:w-20 sm:h-20 object-contain bg-white rounded-2xl p-2 shrink-0 shadow-sm"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-base sm:text-lg font-bold leading-snug">
+                        {t("university")}
+                      </p>
+                      <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-white/75">
+                        <MapPin className="w-3.5 h-3.5 text-[#DF900A] shrink-0" />
+                        {t("heroCardSubtitle")}
+                      </p>
                     </div>
-                    <h3 className="text-lg font-bold">{t("mission")}</h3>
                   </div>
-                  <p className="text-white/80 leading-relaxed mb-8">
-                    {t("missionDescription")}
-                  </p>
-                  <div className="space-y-3">
-                    {[
-                      "missionFeatureBooks",
-                      "missionFeatureCategories",
-                      "missionFeatureAi",
-                      "missionFeatureAccess",
-                      "missionFeatureFree",
-                    ].map((item) => (
-                      <div key={item} className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0 mt-0.5">
-                          <CheckCircle2 className="w-3 h-3 text-white" />
-                        </div>
-                        <p className="text-sm text-white/80 leading-snug">{t(item)}</p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {missionFeatures.slice(0, 4).map((key) => (
+                      <div
+                        key={key}
+                        className="flex items-start gap-2.5 bg-white/10 rounded-xl p-3 text-sm leading-snug backdrop-blur-sm"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#DF900A] shrink-0 mt-0.5" />
+                        <span className="text-white/90">{t(key)}</span>
                       </div>
                     ))}
                   </div>
                 </div>
-              </Card>
-            </div>
-          </div>
-
-          {/* Vision card — full width */}
-          <div className={`transition-all duration-700 delay-300 ${story.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-            <Card className="bg-gradient-to-br from-[#FFF8EC] to-[#FFFDF5] dark:from-[#2a1f0a] dark:to-[#1a150a] border border-[#DF900A]/20 rounded-3xl p-8 md:p-10 shadow-sm hover:shadow-lg transition-shadow duration-300">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#DF900A] flex items-center justify-center shadow-md">
-                      <Eye className="w-5 h-5 text-white" />
-                    </div>
-                    <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-white">{t("vision")}</h3>
-                  </div>
-                  <p className="text-gray-500 dark:text-gray-400 leading-relaxed">
-                    {t("visionDescription")}
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { icon: Globe, labelKey: "visionRegional", descKey: "visionRegionalDescription" },
-                    { icon: Cpu, labelKey: "visionAi", descKey: "visionAiDescription" },
-                    { icon: Heart, labelKey: "visionStudent", descKey: "visionStudentDescription" },
-                    { icon: Sparkles, labelKey: "visionEvolving", descKey: "visionEvolvingDescription" },
-                  ].map((v) => (
-                    <div key={v.labelKey} className="bg-white dark:bg-gray-800/60 rounded-2xl p-4 border border-[#DF900A]/10 shadow-sm">
-                      <v.icon className="w-5 h-5 text-[#DF900A] mb-2" />
-                      <p className="text-xs font-bold text-[#1A1A1A] dark:text-white mb-0.5">{t(v.labelKey)}</p>
-                      <p className="text-[11px] text-gray-400 leading-snug">{t(v.descKey)}</p>
-                    </div>
-                  ))}
-                </div>
               </div>
-            </Card>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ══════════════ CORE VALUES ══════════════ */}
-      <section ref={valuesSection.ref} className="py-20 bg-[#F8FAFC] dark:bg-gray-900 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[#20659C]/5 dark:bg-[#20659C]/10 blur-[100px]" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`text-center mb-12 transition-all duration-700 ${valuesSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            <Badge className="mb-4 bg-[#20659C]/10 text-[#20659C] dark:text-[#55B9EA] border-[#20659C]/20">{t("valuesEyebrow")}</Badge>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A1A1A] dark:text-white">{t("valuesTitle")}</h2>
+      {/* ══════════════ 2. STATS STRIP ══════════════ */}
+      <section
+        ref={statsRef}
+        className="bg-white dark:bg-gray-950 border-y border-gray-100 dark:border-gray-800 py-10 sm:py-12"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8">
+          <Stat
+            value={15000}
+            suffix="+"
+            label={t("statsDigitalBooks")}
+            active={statsInView}
+          />
+          <Stat
+            value={8500}
+            suffix="+"
+            label={t("statsActiveStudents")}
+            active={statsInView}
+            accent
+          />
+          <Stat
+            value={120}
+            suffix="+"
+            label={t("statsCategories")}
+            active={statsInView}
+          />
+          <div className="text-center">
+            <p className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#20659C] dark:text-[#55B9EA]">
+              24/7
+            </p>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1.5 font-medium">
+              {t("statsAccess")}
+            </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        </div>
+      </section>
+
+      {/* ══════════════ 3. ABOUT THE INSTITUTE ══════════════ */}
+      <section
+        id="institute"
+        ref={instituteRef}
+        className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] dark:bg-gray-900 scroll-mt-24"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div
+            className={`text-center mb-10 sm:mb-14 transition-all duration-700 ${
+              instituteInView
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+            }`}
+          >
+            <Badge className="mb-4 bg-[#20659C]/10 text-[#20659C] dark:bg-[#55B9EA]/15 dark:text-[#55B9EA] border-[#20659C]/20 uppercase tracking-wider text-xs font-semibold">
+              {t("instituteEyebrow")}
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A1A1A] dark:text-white tracking-tight text-balance">
+              {t("instituteTitle")}
+            </h2>
+            <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mt-4 max-w-3xl mx-auto leading-relaxed">
+              {t("instituteDescription")}
+            </p>
+          </div>
+
+          {/* 3-column grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {/* Degree Programs */}
+            <div
+              className={`bg-white dark:bg-gray-950/70 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-500 ${
+                instituteInView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: "80ms" }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-[#20659C]/10 text-[#20659C] dark:bg-[#55B9EA]/15 dark:text-[#55B9EA] flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-white">
+                  {t("degreesTitle")}
+                </h3>
+              </div>
+
+              <div className="space-y-4">
+                {degrees.map((degree) => (
+                  <div
+                    key={degree.number}
+                    className="flex items-start gap-3.5 pb-4 border-b border-gray-100 dark:border-gray-800 last:border-0 last:pb-0"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-[#20659C]/5 dark:bg-[#55B9EA]/10 text-[#20659C] dark:text-[#55B9EA] border border-[#20659C]/15 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {degree.number}
+                    </span>
+                    <div>
+                      <p className="font-semibold text-[#1A1A1A] dark:text-white text-sm">
+                        {t(degree.titleKey)}
+                      </p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
+                        {t(degree.descriptionKey)}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Fields of Study */}
+            <div
+              className={`bg-white dark:bg-gray-950/70 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-500 ${
+                instituteInView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: "160ms" }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-[#DF900A]/10 text-[#DF900A] dark:bg-[#DF900A]/15 dark:text-[#f5b942] flex items-center justify-center shrink-0">
+                  <Library className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-white">
+                  {t("fieldsTitle")}
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {fieldKeys.map((key) => (
+                  <span
+                    key={key}
+                    className="rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium bg-[#20659C]/5 text-[#20659C] dark:bg-[#55B9EA]/10 dark:text-[#55B9EA] border border-[#20659C]/15"
+                  >
+                    {t(key)}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Visit & Contact */}
+            <div
+              className={`md:col-span-2 lg:col-span-1 bg-white dark:bg-gray-950/70 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-500 flex flex-col ${
+                instituteInView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: "240ms" }}
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-[#20659C]/10 text-[#20659C] dark:bg-[#55B9EA]/15 dark:text-[#55B9EA] flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-[#1A1A1A] dark:text-white">
+                  {t("visitTitle")}
+                </h3>
+              </div>
+
+              <div className="space-y-3.5 text-sm text-gray-600 dark:text-gray-300 mb-6">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#20659C] dark:text-[#55B9EA] shrink-0 mt-0.5" />
+                  <span className="leading-snug">{t("address")}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-[#20659C] dark:text-[#55B9EA] shrink-0" />
+                  <a
+                    href="tel:+85577951867"
+                    className="hover:text-[#20659C] dark:hover:text-[#55B9EA] transition-colors font-medium"
+                  >
+                    +855 77 951 867
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-[#20659C] dark:text-[#55B9EA] shrink-0" />
+                  <a
+                    href="mailto:soutphakdey@gmail.com"
+                    className="hover:text-[#20659C] dark:hover:text-[#55B9EA] transition-colors break-all"
+                  >
+                    soutphakdey@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <a
+                href="https://www.facebook.com/ink.edu.kh/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#166fe5] text-white font-semibold text-sm rounded-xl px-4 py-2.5 transition-colors mb-4"
+              >
+                <Facebook className="w-4 h-4" />
+                {t("facebook")}
+              </a>
+
+              <div className="mt-auto flex items-start gap-2.5 rounded-xl bg-[#DF900A]/5 border border-[#DF900A]/20 p-3.5 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                <Award className="w-4 h-4 text-[#DF900A] shrink-0 mt-0.5" />
+                <span>{t("scholarshipNote")}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════ 4. MISSION & VISION ══════════════ */}
+      <section
+        ref={missionVisionRef}
+        className="py-16 sm:py-20 lg:py-24 bg-white dark:bg-gray-950"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            className={`text-center mb-10 sm:mb-14 transition-all duration-700 ${
+              missionVisionInView
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+            }`}
+          >
+            <Badge className="mb-4 bg-[#DF900A]/10 text-[#DF900A] border-[#DF900A]/20 uppercase tracking-wider text-xs font-semibold">
+              {t("missionVisionEyebrow")}
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A1A1A] dark:text-white tracking-tight text-balance">
+              {t("missionVisionTitle")}
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
+            {/* Mission Card */}
+            <div
+              className={`bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all duration-500 ${
+                missionVisionInView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: "80ms" }}
+            >
+              <div className="flex items-center gap-3.5 mb-5">
+                <div className="w-11 h-11 rounded-xl bg-[#20659C] flex items-center justify-center shadow-sm shrink-0">
+                  <Target className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-white">
+                  {t("mission")}
+                </h3>
+              </div>
+
+              <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 leading-relaxed mb-7">
+                {t("missionDescription")}
+              </p>
+
+              <ul className="space-y-3">
+                {missionFeatures.map((key) => (
+                  <li key={key} className="flex items-start gap-3">
+                    <div className="w-5 h-5 rounded-full bg-[#20659C]/10 dark:bg-[#55B9EA]/15 flex items-center justify-center shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#20659C] dark:text-[#55B9EA]" />
+                    </div>
+                    <span className="text-sm text-gray-600 dark:text-gray-300 leading-snug">
+                      {t(key)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Vision Card */}
+            <div
+              className={`bg-gradient-to-br from-[#FFF8EC] to-[#FFFDF5] dark:from-[#2a1f0a] dark:to-[#1a150a] border border-[#DF900A]/20 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all duration-500 ${
+                missionVisionInView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: "160ms" }}
+            >
+              <div className="flex items-center gap-3.5 mb-5">
+                <div className="w-11 h-11 rounded-xl bg-[#DF900A] flex items-center justify-center shadow-sm shrink-0">
+                  <Eye className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-white">
+                  {t("vision")}
+                </h3>
+              </div>
+
+              <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed mb-7">
+                {t("visionDescription")}
+              </p>
+
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
+                {visionItems.map((v) => (
+                  <div
+                    key={v.labelKey}
+                    className="bg-white/90 dark:bg-gray-900/60 rounded-2xl p-4 border border-[#DF900A]/15"
+                  >
+                    <v.icon className="w-4 h-4 text-[#DF900A] mb-2" />
+                    <p className="text-xs font-bold text-[#1A1A1A] dark:text-white mb-0.5">
+                      {t(v.labelKey)}
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug">
+                      {t(v.descKey)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════ 5. CORE VALUES ══════════════ */}
+      <section
+        ref={valuesRef}
+        className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] dark:bg-gray-900"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            className={`text-center mb-10 sm:mb-14 transition-all duration-700 ${
+              valuesInView
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+            }`}
+          >
+            <Badge className="mb-4 bg-[#20659C]/10 text-[#20659C] dark:bg-[#55B9EA]/15 dark:text-[#55B9EA] border-[#20659C]/20 uppercase tracking-wider text-xs font-semibold">
+              {t("valuesEyebrow")}
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A1A1A] dark:text-white tracking-tight text-balance">
+              {t("valuesTitle")}
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {values.map((v, i) => (
               <div
                 key={v.titleKey}
-                className={`group transition-all duration-700 ${valuesSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
-                style={{ transitionDelay: `${(i + 1) * 120}ms` }}
+                className={`text-center sm:text-left bg-white dark:bg-gray-950/70 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 ${
+                  valuesInView
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-8"
+                }`}
+                style={{ transitionDelay: `${i * 80}ms` }}
               >
-                <Card className={`relative p-6 text-center bg-white dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700/50 rounded-2xl overflow-hidden transition-all duration-500 group-hover:-translate-y-2 ${v.glow}`}>
-                  <div className={`absolute top-0 left-0 right-0 h-0.5 ${v.bg} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                  <CardContent className="p-0">
-                    <div className={`w-14 h-14 rounded-xl ${v.bg} mx-auto mb-4 flex items-center justify-center shadow-lg transition-all duration-500 group-hover:scale-110 group-hover:rotate-6`}>
-                      <v.icon className="w-7 h-7 text-white" />
-                    </div>
-                    <h3 className="font-bold text-[#1A1A1A] dark:text-white mb-2">{t(v.titleKey)}</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{t(v.descriptionKey)}</p>
-                  </CardContent>
-                </Card>
+                <div
+                  className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 mx-auto sm:mx-0 ${v.iconBg}`}
+                >
+                  <v.icon className="w-6 h-6" />
+                </div>
+                <h3 className="font-bold text-[#1A1A1A] dark:text-white mb-2">
+                  {t(v.titleKey)}
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                  {t(v.descriptionKey)}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ══════════════ BUILT WITH MODERN TECH ══════════════ */}
-      <section ref={techSection.ref} className="py-20 bg-white dark:bg-gray-950 relative overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <div className={`text-center transition-all duration-700 ${techSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            <Badge className="mb-4 bg-[#55B9EA]/10 text-[#20659C] dark:text-[#55B9EA] border-[#55B9EA]/20">{t("stackEyebrow")}</Badge>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A1A1A] dark:text-white">{t("stackTitle")}</h2>
-            <p className="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">
+      {/* ══════════════ 6. JOURNEY TIMELINE ══════════════ */}
+      <section
+        ref={journeyRef}
+        className="py-16 sm:py-20 lg:py-24 bg-white dark:bg-gray-950"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            className={`text-center mb-10 sm:mb-14 transition-all duration-700 ${
+              journeyInView
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+            }`}
+          >
+            <Badge className="mb-4 bg-[#DF900A]/10 text-[#DF900A] border-[#DF900A]/20 uppercase tracking-wider text-xs font-semibold">
+              {t("journey")}
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A1A1A] dark:text-white tracking-tight text-balance">
+              {t("storyTitle")}{" "}
+              <span className="bg-gradient-to-r from-[#20659C] to-[#55B9EA] bg-clip-text text-transparent">
+                {t("storyHighlight")}
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mt-4 max-w-3xl mx-auto leading-relaxed">
+              {t("howStartedDescription")}
+            </p>
+          </div>
+
+          {/* Horizontal on lg, vertical on mobile/tablet */}
+          <div className="relative">
+            {/* Desktop horizontal line */}
+            <div className="hidden lg:block absolute top-6 left-[10%] right-[10%] h-px bg-gray-200 dark:bg-gray-800" />
+            {/* Mobile/tablet vertical line */}
+            <div className="lg:hidden absolute top-2 bottom-2 left-6 w-px bg-gray-200 dark:bg-gray-800" />
+
+            <ol className="relative grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-6">
+              {milestones.map((m, i) => {
+                const MIcon = m.icon;
+                return (
+                  <li
+                    key={m.year}
+                    className={`relative flex lg:flex-col items-start lg:items-center gap-4 lg:gap-0 lg:text-center transition-all duration-500 ${
+                      journeyInView
+                        ? "opacity-100 translate-y-0"
+                        : "opacity-0 translate-y-6"
+                    }`}
+                    style={{ transitionDelay: `${i * 90}ms` }}
+                  >
+                    <div className="relative z-10 w-12 h-12 shrink-0 rounded-full bg-white dark:bg-gray-950 border-2 border-[#20659C]/25 dark:border-[#55B9EA]/30 text-[#20659C] dark:text-[#55B9EA] flex items-center justify-center shadow-sm lg:mb-4">
+                      <MIcon className="w-5 h-5" />
+                    </div>
+                    <div className="pt-1 lg:pt-0 min-w-0">
+                      <p className="text-sm font-bold text-[#DF900A] tracking-wide mb-1">
+                        {m.year}
+                      </p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        {t(m.eventKey)}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════ 7. TECH STACK ══════════════ */}
+      <section
+        ref={techRef}
+        className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] dark:bg-gray-900 overflow-hidden"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
+          <div
+            className={`text-center transition-all duration-700 ${
+              techInView
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+            }`}
+          >
+            <Badge className="mb-4 bg-[#55B9EA]/10 text-[#20659C] dark:text-[#55B9EA] border-[#55B9EA]/20 uppercase tracking-wider text-xs font-semibold">
+              {t("stackEyebrow")}
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A1A1A] dark:text-white tracking-tight text-balance">
+              {t("stackTitle")}
+            </h2>
+            <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto leading-relaxed">
               {t("stackDescription")}
             </p>
           </div>
         </div>
 
-        {/* Marquee — dual rows */}
-        <div className="relative w-full overflow-hidden space-y-2">
-          {/* Fade edges */}
-          <div className="absolute left-0 top-0 bottom-0 w-28 z-10 bg-gradient-to-r from-white dark:from-gray-950 to-transparent pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-28 z-10 bg-gradient-to-l from-white dark:from-gray-950 to-transparent pointer-events-none" />
+        <div className="relative w-full overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 z-10 bg-gradient-to-r from-[#F8FAFC] dark:from-gray-900 to-transparent pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 z-10 bg-gradient-to-l from-[#F8FAFC] dark:from-gray-900 to-transparent pointer-events-none" />
 
-          {/* Row 1 — scrolls left */}
           <div className="flex gap-8">
-            <div className="flex shrink-0 gap-8 py-6 animate-marquee" style={{ "--duration": "32s", "--gap": "2rem" } as React.CSSProperties}>
+            <div
+              className="flex shrink-0 gap-8 py-4 animate-marquee"
+              style={
+                { "--duration": "32s", "--gap": "2rem" } as React.CSSProperties
+              }
+            >
               {techStack.map((tech) => (
                 <TechCard key={tech.name} tech={tech} />
               ))}
             </div>
-            <div className="flex shrink-0 gap-8 py-6 animate-marquee" aria-hidden="true" style={{ "--duration": "32s", "--gap": "2rem" } as React.CSSProperties}>
+            <div
+              className="flex shrink-0 gap-8 py-4 animate-marquee"
+              aria-hidden="true"
+              style={
+                { "--duration": "32s", "--gap": "2rem" } as React.CSSProperties
+              }
+            >
               {techStack.map((tech) => (
                 <TechCard key={tech.name} tech={tech} />
               ))}
@@ -627,63 +840,66 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ══════════════ OUR TEAM ══════════════ */}
-      <section id="team" ref={teamSection.ref} className="py-20 bg-[#F8FAFC] dark:bg-gray-900 relative overflow-hidden">
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ══════════════ 8. CTA ══════════════ */}
+      <section
+        ref={ctaRef}
+        className="py-16 sm:py-20 lg:py-24 bg-white dark:bg-gray-950"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            className={`relative bg-gradient-to-br from-[#20659C] via-[#1a5287] to-[#0d3a61] rounded-2xl sm:rounded-3xl p-8 sm:p-12 lg:p-16 text-center text-white overflow-hidden shadow-lg transition-all duration-700 ${
+              ctaInView ? "opacity-100 scale-100" : "opacity-0 scale-95"
+            }`}
+          >
+            <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-[#55B9EA]/20 blur-[80px] pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-[#DF900A]/15 blur-[80px] pointer-events-none" />
+            <div
+              className="absolute inset-0 opacity-[0.06] pointer-events-none"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle, white 1px, transparent 1px)",
+                backgroundSize: "28px 28px",
+              }}
+            />
 
-          {/* Section header */}
-          <div className={`mb-10 transition-all duration-700 ${teamSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-1">
-              {t("teamTitle")} <em className="text-[#00D0B2] not-italic">{t("teamTitleHighlight")}</em>
-            </h2>
-            <p className="text-gray-500 dark:text-gray-400 leading-relaxed max-w-md">
-              {t("teamDescription")}
-            </p>
-          </div>
-
-          {/* Advisor — 1 column centered */}
-          <div className="flex justify-center mb-8">
-            <div className="w-full max-w-xs">
-              <TeamMemberCard member={members[0]} delay={0.1} />
-            </div>
-          </div>
-
-          {/* Members — 4 columns */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {members.slice(1).map((m, i) => (
-              <TeamMemberCard key={m.name} member={m} delay={0.2 + i * 0.08} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════ CTA ══════════════ */}
-      <section ref={cta.ref} className="py-24 bg-[#F8FAFC] dark:bg-gray-900">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`relative bg-gradient-to-br from-[#20659C] via-[#1a5287] to-[#0d3a61] rounded-3xl p-12 sm:p-16 text-center text-white overflow-hidden transition-all duration-700 ${cta.inView ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
-            <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#55B9EA]/20 blur-[80px]" style={{ animation: "hero-glow 6s ease-in-out infinite" }} />
-            <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-[#DF900A]/15 blur-[80px]" style={{ animation: "hero-glow 8s ease-in-out infinite 3s" }} />
-            <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
             <div className="relative z-10">
-              <div className={`transition-all duration-700 delay-200 ${cta.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-                <Sparkles className="w-8 h-8 mx-auto mb-4 text-[#DF900A]" style={{ animation: "hero-spin 4s linear infinite" }} />
-                <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">{t("ctaTitle")}</h2>
-                <p className="text-white/70 max-w-lg mx-auto mb-8 text-lg">
-                  {t("ctaDescription")}
-                </p>
+              <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-5">
+                <Sparkles className="w-6 h-6 text-[#DF900A]" />
               </div>
-              <div className={`flex flex-col sm:flex-row gap-4 justify-center transition-all duration-700 delay-400 ${cta.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-                <Button size="lg" asChild className="bg-white text-[#20659C] hover:bg-white/90 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.03] gap-2 font-semibold">
-                  <Link href="/books">{t("browseLibrary")} <ArrowRight className="w-5 h-5" /></Link>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-balance mb-4">
+                {t("ctaTitle")}
+              </h2>
+              <p className="text-white/75 max-w-lg mx-auto mb-8 text-sm sm:text-base lg:text-lg leading-relaxed">
+                {t("ctaDescription")}
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Button
+                  size="lg"
+                  asChild
+                  className="w-full sm:w-auto bg-white text-[#20659C] hover:bg-white/90 shadow-md transition-all rounded-xl px-7 gap-2 font-semibold"
+                >
+                  <Link href="/books">
+                    {t("browseLibrary")}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </Button>
-                <Button size="lg" variant="outline" asChild className="border-white/20 text-white hover:bg-white/10 backdrop-blur-sm gap-2">
-                  <Link href="/contact"><Mail className="w-4 h-4" /> {t("contactUs")}</Link>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  asChild
+                  className="w-full sm:w-auto border-white/25 text-white hover:bg-white/10 bg-transparent rounded-xl px-7 gap-2 font-semibold"
+                >
+                  <Link href="/contact">
+                    <Mail className="w-4 h-4" />
+                    {t("contactUs")}
+                  </Link>
                 </Button>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

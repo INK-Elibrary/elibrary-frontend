@@ -1,7 +1,13 @@
-import { getCanonicalUrl, getPageTitle, SITE_DESCRIPTION, SITE_IMAGE } from "@/lib/seo";
+import {
+  getCanonicalUrl,
+  getPageTitle,
+  SITE_DESCRIPTION,
+  SITE_IMAGE,
+} from "@/lib/seo";
 
 const title = getPageTitle("About INK E-Library");
-const description = "Learn about Khmer New Generation Institute's digital library mission, student services, and academic resource offerings.";
+const description =
+  "Learn about INK E-Library and Khmer New Generation Institute — degree programs, fields of study, our mission, and how to reach us in Phnom Penh.";
 const url = getCanonicalUrl("/about");
 
 export default function Head() {
